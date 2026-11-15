@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harsh Upadhyay · Full-Stack Software Engineer</title>
+    <meta name="description" content="Portfolio of Harsh Upadhyay, full-stack software engineer in Athlone, Ireland, working across React, Node.js, Python, Go, and AWS cloud infrastructure." />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <!-- Open Graph / Meta -->
+    <meta property="og:title" content="Harsh Upadhyay · Full-Stack Software Engineer" />
+    <meta property="og:description" content="Portfolio of Harsh Upadhyay, full-stack software engineer in Athlone, Ireland, working across React, Node.js, Python, Go, and AWS cloud infrastructure." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/harsh.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Harsh Upadhyay · Full-Stack Software Engineer" />
+    <meta name="twitter:description" content="Portfolio of Harsh Upadhyay, full-stack software engineer in Athlone, Ireland." />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Ambient Cursor Glow Spotlight -->
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Top Utility Announcement -->
+    <div class="top-banner">
+      <div class="container top-banner__inner mono">
+        <span>Based in Athlone, Ireland · Open to full-stack and cloud engineering opportunities</span>
+        <a href="#contact" class="top-banner__link">Get in touch →</a>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="nav">
+      <div class="container nav__inner">
+        <a href="#top" class="nav__logo" aria-label="Harsh Upadhyay Portfolio">
+          <span class="nav__logo-box mono" data-bind="initials">HU</span>
+          <span class="nav__logo-name mono">harsh.upadhyay</span>
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          <a href="#workstation-section" class="nav__link nav__link--active" id="nav-workstation">Workspace</a>
+          <a href="#about" class="nav__link">About</a>
+          <a href="#projects" class="nav__link">Projects</a>
+          <a href="#experience-section" class="nav__link">Experience</a>
+          <a href="#skills" class="nav__link">Skills</a>
+          <a href="#homelab" class="nav__link">Home Lab</a>
+          <a href="#education" class="nav__link">Education</a>
+          <a href="#contact" class="nav__link">Contact</a>
+        </nav>
+        <div class="nav__actions">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light and dark color theme" title="Toggle theme">
+            <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ── Interactive Workstation & Pegboard Experience ── -->
+      <section id="workstation-section" class="workstation-section" aria-label="Interactive Developer Workstation">
+        <!-- Floating Workstation Camera HUD -->
+        <div class="workstation-hud mono" aria-label="Workstation View Controls">
+          <div class="hud-group">
+            <button class="hud-btn is-active" id="btn-cam-pegboard" type="button" title="Zoom in to Pegboard View">
+              <span class="hud-btn__icon">📌</span> Pegboard
+            </button>
+            <button class="hud-btn" id="btn-cam-desk" type="button" title="Zoom out to Full Workstation Overview">
+              <span class="hud-btn__icon">🖥️</span> Desk
+            </button>
+            <button class="hud-btn" id="btn-desk-lamp" type="button" title="Toggle Desk Lamp Light">
+              <span class="hud-btn__icon">💡</span> Lamp
+            </button>
+          </div>
+          <div class="hud-group">
+            <a href="#about" class="hud-btn hud-btn--scroll" title="Scroll down to document view">
+              <span class="hud-btn__icon">📜</span> Dossier ↓
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D Perspective Scene Stage -->
+        <div class="workstation-stage" id="workstation-stage">
+          <!-- True 3D WebGL Canvas (Three.js 1st-Person Workstation & Pegboard) -->
+          <canvas id="workstation-canvas" class="workstation-canvas"></canvas>
+
+          <!-- Accessible Screen Reader Navigation for Pegboard Slots -->
+          <nav class="sr-only" aria-label="Workstation Pegboard Sections">
+            <a href="#about">01 About Section</a>
+            <a href="#projects">02 Projects Section</a>
+            <a href="#experience-section">03 Experience Section</a>
+            <a href="#skills">04 Skills Section</a>
+            <a href="#homelab">05 Home Lab Section</a>
+            <a href="#education">06 Education Section</a>
+            <a href="#contact">07 Contact Section</a>
+          </nav>
+        </div>
+      </section>
+
+      <!-- ── Full Dossier & Section Details ── -->
+
+      <!-- About Section -->
+      <section id="about" class="section container">
+        <div class="section__header">
+          <span class="section__index mono">01</span>
+          <h2 class="section__title">About and Background</h2>
+        </div>
+        <div class="about__layout">
+          <div class="about__main">
+            <div id="about-body" class="about"></div>
+            <div class="about__principles">
+              <h3 class="about__principles-title mono">How I Engineer</h3>
+              <div class="principles-grid">
+                <div class="principle-card">
+                  <h4 class="principle-card__heading mono">Security-First</h4>
+                  <p class="principle-card__desc">Trained in network attacks and MITM prevention. I design systems with session binding, role-level Postgres security, and zero implicit worker trust.</p>
+                </div>
+                <div class="principle-card">
+                  <h4 class="principle-card__heading mono">Infrastructure As Code</h4>
+                  <p class="principle-card__desc">Hands-on with AWS (EC2, S3, VPC) using Terraform and CloudFormation to ensure infrastructure is automated, repeatable, and observable.</p>
+                </div>
+                <div class="principle-card">
+                  <h4 class="principle-card__heading mono">End-to-End Ownership</h4>
+                  <p class="principle-card__desc">Comfortable moving from user-facing React interfaces down through asynchronous FastAPI / Go microservices to database schemas and deployments.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Human Profile Card -->
+          <div class="about__profile-card">
+            <div class="profile-card__media">
+              <img src="assets/harsh.jpg" alt="Harsh Upadhyay" class="profile-card__avatar" />
+              <div class="profile-card__badge mono">Based in Athlone, IE</div>
+            </div>
+            <div class="profile-card__info">
+              <h3 class="profile-card__name">Harsh Upadhyay</h3>
+              <p class="profile-card__tagline mono">Full-Stack and Cloud Engineer</p>
+              <div class="profile-card__divider"></div>
+              <ul class="profile-card__meta-list mono">
+                <li>
+                  <span class="meta-label">Location</span>
+                  <span class="meta-value">Athlone, Westmeath, IE</span>
+                </li>
+                <li>
+                  <span class="meta-label">Timezone</span>
+                  <span class="meta-value">IST / GMT (UTC+0)</span>
+                </li>
+                <li>
+                  <span class="meta-label">Current Role</span>
+                  <span class="meta-value">AWS Cloud Intern</span>
+                </li>
+                <li>
+                  <span class="meta-label">Fellowship</span>
+                  <span class="meta-value">GenAI Fellow (Ended Oct 2026)</span>
+                </li>
+                <li>
+                  <span class="meta-label">Status</span>
+                  <span class="meta-value meta-value--status">Open to roles</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="section container">
+        <div class="section__header">
+          <span class="section__index mono">02</span>
+          <h2 class="section__title">Featured Projects</h2>
+        </div>
+        <p class="section__subtitle">
+          Selected distributed systems, web applications, and security architectures I have designed and built.
+        </p>
+        <div id="project-grid" class="grid"></div>
+      </section>
+
+      <!-- Experience Section -->
+      <section id="experience-section" class="section container">
+        <div class="section__header">
+          <span class="section__index mono">03</span>
+          <h2 class="section__title">Work and Research Experience</h2>
+        </div>
+        <p class="section__subtitle">Professional cloud engineering, academic research fellowships, and cyber-security training.</p>
+        <ol id="experience-list" class="timeline"></ol>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="section container">
+        <div class="section__header">
+          <span class="section__index mono">04</span>
+          <h2 class="section__title">Technical Skills and Stack</h2>
+        </div>
+        <p class="section__subtitle">Core technologies, frameworks, cloud services, and developer tooling in my active stack.</p>
+        <div id="skills-grid" class="skills"></div>
+      </section>
+
+      <!-- Home Lab & Infrastructure Section -->
+      <section id="homelab" class="section container homelab">
+        <div class="section__header">
+          <span class="section__index mono">05</span>
+          <h2 class="section__title">Home Lab and Self-Hosted Infra</h2>
+        </div>
+        <p class="section__subtitle">
+          Beyond AWS cloud engineering, I operate a dedicated local home server for self-hosted services, network observability, smart home automation, and continuous infrastructure testing.
+        </p>
+
+        <!-- Services Grid -->
+        <div class="homelab__grid">
+          <div class="homelab__card">
+            <div class="homelab__card-head">
+              <span class="homelab__service-name mono">Pi-hole</span>
+              <span class="badge">DNS / Privacy</span>
+            </div>
+            <p class="homelab__card-desc">Network-wide DNS sinkhole, ad and tracker blocking, local domain resolution, and upstream DNS over HTTPS.</p>
+            <div class="homelab__card-foot mono">Port 53 · 15.4% sinkholed</div>
+          </div>
+
+          <div class="homelab__card">
+            <div class="homelab__card-head">
+              <span class="homelab__service-name mono">Uptime Kuma</span>
+              <span class="badge">Monitoring</span>
+            </div>
+            <p class="homelab__card-desc">Self-hosted uptime and latency monitoring with live status checks, HTTP ping sweeps, and alert notifications.</p>
+            <div class="homelab__card-foot mono">Port 3001 · 99.98% SLA</div>
+          </div>
+
+          <div class="homelab__card">
+            <div class="homelab__card-head">
+              <span class="homelab__service-name mono">Home Assistant</span>
+              <span class="badge">Automation</span>
+            </div>
+            <p class="homelab__card-desc">Local-first home automation hub orchestrating smart hardware, environmental sensors, and secure LAN automations.</p>
+            <div class="homelab__card-foot mono">Port 8123 · Local Zigbee/Wi-Fi</div>
+          </div>
+
+          <div class="homelab__card">
+            <div class="homelab__card-head">
+              <span class="homelab__service-name mono">Matter Hub</span>
+              <span class="badge">IoT Protocol</span>
+            </div>
+            <p class="homelab__card-desc">Home Assistant Matter bridge enabling cross-vendor smart device interoperability over IPv6 Thread/Wi-Fi.</p>
+            <div class="homelab__card-foot mono">Port 5580 · Thread/Matter</div>
+          </div>
+
+          <div class="homelab__card">
+            <div class="homelab__card-head">
+              <span class="homelab__service-name mono">Immich</span>
+              <span class="badge">Photo Backup</span>
+            </div>
+            <p class="homelab__card-desc">High-performance self-hosted backup solution for photos and videos with automatic phone sync and fast search.</p>
+            <div class="homelab__card-foot mono">Port 2283 · Private Vault</div>
+          </div>
+
+          <div class="homelab__card">
+            <div class="homelab__card-head">
+              <span class="homelab__service-name mono">Jellyfin</span>
+              <span class="badge">Media Server</span>
+            </div>
+            <p class="homelab__card-desc">Privacy-respecting media streaming platform with hardware-accelerated transcoding for personal entertainment.</p>
+            <div class="homelab__card-foot mono">Port 8096 · QuickSync HW</div>
+          </div>
+
+          <div class="homelab__card">
+            <div class="homelab__card-head">
+              <span class="homelab__service-name mono">Glances</span>
+              <span class="badge">Telemetry</span>
+            </div>
+            <p class="homelab__card-desc">Real-time system telemetry and resource monitoring: tracking CPU load, memory footprints, disk I/O, and container stats.</p>
+            <div class="homelab__card-foot mono">Port 61208 · Docker Metrics</div>
+          </div>
+
+          <div class="homelab__card">
+            <div class="homelab__card-head">
+              <span class="homelab__service-name mono">Docker &amp; Compose</span>
+              <span class="badge">Runtime</span>
+            </div>
+            <p class="homelab__card-desc">Declarative container engine managing all local services with health checks, custom bridge networks, and volume persistence.</p>
+            <div class="homelab__card-foot mono">Docker Engine · 8 Stacks</div>
+          </div>
+        </div>
+
+        <!-- Architecture Diagram & Stats Placeholder Card -->
+        <div class="homelab__infra-box">
+          <div class="homelab__infra-head">
+            <div class="homelab__infra-title mono">
+              <span class="terminal-dot"></span>
+              <span>topology://homelab.lan · 192.168.1.0/24 Subnet</span>
+            </div>
+            <span class="homelab__infra-badge mono">8/8 Containers Healthy</span>
+          </div>
+
+          <div class="homelab__infra-content">
+            <!-- Topology Architecture Canvas / Placeholder -->
+            <div class="homelab__diagram-canvas">
+              <pre class="homelab__ascii-diagram mono"><code>+-----------------------------------------------------------------------------------+
+|                        LOCAL AREA NETWORK (192.168.1.0/24)                        |
+|                                                                                   |
+|  [ ISP Gateway / Router ]  ---(DNS Traffic Port 53)--->  [ Pi-hole DNS Sinkhole ] |
+|            |                                                         |            |
+|            +-----------------------(Gigabit LAN)--------------------+            |
+|                                    |                                              |
+|                                    v                                              |
+|  +-----------------------------------------------------------------------------+  |
+|  | HOME SERVER NODE (Ubuntu Server + Docker Engine)                            |  |
+|  |                                                                             |  |
+|  |  [ Automation &amp; IoT ]       [ Media &amp; Personal Vault ]  [ Telemetry &amp; SLA ] |  |
+|  |  +- Home Assistant (8123)   +- Immich Photo Sync (2283)  +- Uptime Kuma      |  |
+|  |  +- Matter Hub Bridge       +- Jellyfin Media Hub (8096) +- Glances Monitor  |  |
+|  |                                                                             |  |
+|  |  [ Container Layer ] Docker Compose Stacks · Bridge Networks · Persistent   |  |
+|  +-----------------------------------------------------------------------------+  |
++-----------------------------------------------------------------------------------+</code></pre>
+
+              <!-- Upload / Custom Diagram Slot -->
+              <div class="homelab__diagram-slot">
+                <span class="slot-icon">📐</span>
+                <span class="slot-text mono">Infra Topology Diagram Placeholder</span>
+                <span class="slot-sub">Ready for custom architecture export (Draw.io, Mermaid, or SVG)</span>
+              </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="homelab__stats-bar mono">
+              <div class="infra-stat">
+                <span class="infra-stat__label">Node Host</span>
+                <span class="infra-stat__val">Linux / x86_64</span>
+              </div>
+              <div class="infra-stat">
+                <span class="infra-stat__label">Uptime SLA</span>
+                <span class="infra-stat__val">99.98% Local</span>
+              </div>
+              <div class="infra-stat">
+                <span class="infra-stat__label">DNS Queries</span>
+                <span class="infra-stat__val">~24k/day (15% blocked)</span>
+              </div>
+              <div class="infra-stat">
+                <span class="infra-stat__label">Container Runtime</span>
+                <span class="infra-stat__val">Docker Compose v2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education Section -->
+      <section id="education" class="section container">
+        <div class="section__header">
+          <span class="section__index mono">06</span>
+          <h2 class="section__title">Education and Certifications</h2>
+        </div>
+        <div class="edu">
+          <div class="edu__col">
+            <h3 class="edu__heading mono">// Academic Degrees</h3>
+            <ol id="education-list" class="timeline"></ol>
+          </div>
+          <div class="edu__col">
+            <h3 class="edu__heading mono">// Professional Certifications</h3>
+            <ul id="cert-list" class="certs"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section container contact">
+        <div class="contact__box">
+          <div class="section__header">
+            <span class="section__index mono">07</span>
+            <h2 class="section__title">Get In Touch</h2>
+          </div>
+          <p class="contact__text">
+            I am actively looking for software engineering roles and distributed systems challenges.
+            Whether you have an opening on your engineering team or would like to discuss cloud infrastructure, send me a message directly.
+          </p>
+          <div id="contact-links" class="contact__links"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__inner mono">
+        <div class="footer__copy">
+          <span>© <span id="year"></span> <span data-bind="name">Harsh Upadhyay</span></span>
+          <span class="footer__sep">·</span>
+          <span>Crafted in Athlone, Ireland</span>
+        </div>
+        <div class="footer__links">
+          <a href="#top" class="footer__back-top" aria-label="Back to top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="workstation3d.js"></script>
+    <script src="content.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
