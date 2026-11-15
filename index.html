@@ -284,20 +284,40 @@
           </div>
         </div>
 
-        <!-- Architecture Diagram & Stats Placeholder Card -->
+        <!-- Architecture Diagram & Stats Card -->
         <div class="homelab__infra-box">
           <div class="homelab__infra-head">
             <div class="homelab__infra-title mono">
               <span class="terminal-dot"></span>
-              <span>topology://homelab.lan · 192.168.1.0/24 Subnet</span>
+              <span>topology://need4speed.lan · Ubuntu Server</span>
             </div>
-            <span class="homelab__infra-badge mono">8/8 Containers Healthy</span>
+            <span class="homelab__infra-badge mono">Live Topology</span>
           </div>
 
           <div class="homelab__infra-content">
-            <!-- Topology Architecture Canvas / Placeholder -->
+            <!-- Topology Architecture Canvas with Vector Diagram -->
             <div class="homelab__diagram-canvas">
-              <pre class="homelab__ascii-diagram mono"><code>+-----------------------------------------------------------------------------------+
+              <figure class="homelab__diagram-figure">
+                <img
+                  src="assets/server-architecture.svg"
+                  alt="Homelab server architecture diagram for need4speed Ubuntu Server, showing public Cloudflare tunnel path and private LAN services"
+                  class="homelab__diagram-img"
+                  width="1200"
+                  height="840"
+                  loading="lazy"
+                />
+                <figcaption class="homelab__diagram-caption mono">
+                  <span>Architecture topology: Ubuntu Server · Docker · Cloudflare</span>
+                  <a href="assets/server-architecture.svg" target="_blank" rel="noopener noreferrer" class="homelab__diagram-link">View Full SVG ↗</a>
+                </figcaption>
+              </figure>
+
+              <details class="homelab__ascii-drawer">
+                <summary class="homelab__ascii-summary mono">
+                  <span>View raw ASCII topology</span>
+                  <span class="ascii-arrow" aria-hidden="true">▾</span>
+                </summary>
+                <pre class="homelab__ascii-diagram mono"><code>+-----------------------------------------------------------------------------------+
 |                        LOCAL AREA NETWORK (192.168.1.0/24)                        |
 |                                                                                   |
 |  [ ISP Gateway / Router ]  ---(DNS Traffic Port 53)--->  [ Pi-hole DNS Sinkhole ] |
@@ -306,41 +326,35 @@
 |                                    |                                              |
 |                                    v                                              |
 |  +-----------------------------------------------------------------------------+  |
-|  | HOME SERVER NODE (Ubuntu Server + Docker Engine)                            |  |
+|  | HOME SERVER NODE (need4speed · Ubuntu Server + Docker)                       |  |
 |  |                                                                             |  |
-|  |  [ Automation &amp; IoT ]       [ Media &amp; Personal Vault ]  [ Telemetry &amp; SLA ] |  |
-|  |  +- Home Assistant (8123)   +- Immich Photo Sync (2283)  +- Uptime Kuma      |  |
-|  |  +- Matter Hub Bridge       +- Jellyfin Media Hub (8096) +- Glances Monitor  |  |
+|  |  [ Edge Ingress ]            [ Private LAN Gateway ]     [ Containers ]     |  |
+|  |  +- Cloudflare Tunnel        +- Nginx Proxy Manager      +- Home Assistant  |  |
+|  |  +- Outbound HTTPS only      +- Pi-hole (Port 53)        +- Portainer       |  |
 |  |                                                                             |  |
-|  |  [ Container Layer ] Docker Compose Stacks · Bridge Networks · Persistent   |  |
+|  |  [ Runtime ] Docker Compose · Bridge Networks · Persistent Volumes          |  |
 |  +-----------------------------------------------------------------------------+  |
 +-----------------------------------------------------------------------------------+</code></pre>
-
-              <!-- Upload / Custom Diagram Slot -->
-              <div class="homelab__diagram-slot">
-                <span class="slot-icon">📐</span>
-                <span class="slot-text mono">Infra Topology Diagram Placeholder</span>
-                <span class="slot-sub">Ready for custom architecture export (Draw.io, Mermaid, or SVG)</span>
-              </div>
+              </details>
             </div>
 
             <!-- Stats Bar -->
             <div class="homelab__stats-bar mono">
               <div class="infra-stat">
                 <span class="infra-stat__label">Node Host</span>
-                <span class="infra-stat__val">Linux / x86_64</span>
+                <span class="infra-stat__val">need4speed / Ubuntu</span>
               </div>
               <div class="infra-stat">
-                <span class="infra-stat__label">Uptime SLA</span>
-                <span class="infra-stat__val">99.98% Local</span>
+                <span class="infra-stat__label">Edge Ingress</span>
+                <span class="infra-stat__val">Cloudflare Tunnel</span>
               </div>
               <div class="infra-stat">
-                <span class="infra-stat__label">DNS Queries</span>
-                <span class="infra-stat__val">~24k/day (15% blocked)</span>
+                <span class="infra-stat__label">Reverse Proxy</span>
+                <span class="infra-stat__val">Nginx Proxy Manager</span>
               </div>
               <div class="infra-stat">
-                <span class="infra-stat__label">Container Runtime</span>
-                <span class="infra-stat__val">Docker Compose v2</span>
+                <span class="infra-stat__label">Security</span>
+                <span class="infra-stat__val">Zero Open Router Ports</span>
               </div>
             </div>
           </div>

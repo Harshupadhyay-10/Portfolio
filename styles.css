@@ -1088,41 +1088,101 @@ a {
   overflow-x: auto;
 }
 
+.homelab__diagram-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.homelab__diagram-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  background: #0e1117;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.homelab__diagram-img:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.homelab__diagram-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding: 0 2px;
+}
+
+.homelab__diagram-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color var(--transition-fast);
+}
+
+.homelab__diagram-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.homelab__ascii-drawer {
+  margin-top: 18px;
+  border-top: 1px dashed var(--border);
+  padding-top: 14px;
+}
+
+.homelab__ascii-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--transition-fast);
+}
+
+.homelab__ascii-summary:hover {
+  color: var(--text);
+}
+
+.homelab__ascii-drawer[open] .ascii-arrow {
+  transform: rotate(180deg);
+}
+
+.ascii-arrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  transition: transform var(--transition-fast);
+}
+
+.homelab__ascii-drawer .homelab__ascii-diagram {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+
 .homelab__ascii-diagram {
   font-size: 0.72rem;
   line-height: 1.45;
   color: var(--text-secondary);
   white-space: pre;
-}
-
-.homelab__diagram-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 20px;
-  margin-top: 18px;
-  border: 2px dashed var(--border-hover);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  text-align: center;
-}
-
-.slot-icon {
-  font-size: 1.4rem;
-  line-height: 1;
-}
-
-.slot-text {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.slot-sub {
-  font-size: 0.78rem;
-  color: var(--muted);
 }
 
 .homelab__stats-bar {
@@ -1381,6 +1441,10 @@ a {
 
   .homelab__stats-bar {
     grid-template-columns: 1fr;
+  }
+
+  .homelab__diagram-canvas {
+    padding: 14px 10px;
   }
 
   .contact__links {
