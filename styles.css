@@ -517,6 +517,216 @@ a {
   outline: none;
 }
 
+/* ── Pegboard Card Pop-out with Background Blur ────────────── */
+.pegboard-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.26s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pegboard-card-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Hardware-accelerated Gaussian Background Blur */
+.pegboard-card-scrim {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(5, 7, 14, 0.6);
+  transition: backdrop-filter 0.26s ease, background 0.26s ease;
+  pointer-events: auto;
+}
+
+/* The Playing Card Tile Structure */
+.playing-card-tile {
+  position: relative;
+  z-index: 2;
+  width: min(350px, 86vw);
+  aspect-ratio: 1 / 1.48;
+  background: linear-gradient(145deg, #181d32 0%, #0d0f1c 100%);
+  border: 2px solid #818cf8;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+              0 24px 60px -10px rgba(0, 0, 0, 0.85),
+              0 0 40px rgba(129, 140, 248, 0.35);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+  text-decoration: none;
+  color: inherit;
+  transform: scale(0.88) translateY(18px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.pegboard-card-overlay.is-active .playing-card-tile {
+  transform: scale(1) translateY(0);
+}
+
+.playing-card-tile:hover {
+  transform: scale(1.03) translateY(-4px);
+  border-color: #a5b4fc;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset,
+              0 28px 70px -10px rgba(0, 0, 0, 0.95),
+              0 0 50px rgba(129, 140, 248, 0.5);
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Playing Card Corner Close Button */
+.playing-card__close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #cbd5e1;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  z-index: 10;
+  padding: 0;
+}
+
+.playing-card__close-btn:hover {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: #f87171;
+  color: #ffffff;
+  transform: scale(1.12);
+}
+
+/* Playing Card Corner Pips */
+.playing-card__pip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  gap: 2px;
+  position: absolute;
+}
+
+.playing-card__pip--top {
+  top: 14px;
+  left: 14px;
+}
+
+.playing-card__pip--bottom {
+  bottom: 14px;
+  right: 14px;
+  transform: rotate(180deg);
+}
+
+.pip-num {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #818cf8;
+}
+
+.pip-suit {
+  font-size: 0.9rem;
+  color: #a5b4fc;
+}
+
+/* Inner Card Content */
+.playing-card__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  padding: 6px 12px;
+  justify-content: center;
+}
+
+.playing-card__badge {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: #818cf8;
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.playing-card__emblem {
+  font-size: 1.85rem;
+  line-height: 1;
+  color: #6366f1;
+  text-shadow: 0 0 16px rgba(99, 102, 241, 0.6);
+  margin-bottom: 6px;
+}
+
+.playing-card__title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  margin: 0 0 4px 0;
+}
+
+.playing-card__sub {
+  font-size: 0.84rem;
+  color: #38bdf8;
+  font-weight: 600;
+  margin: 0 0 10px 0;
+}
+
+.playing-card__divider {
+  width: 52px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #818cf8, transparent);
+  margin-bottom: 12px;
+}
+
+.playing-card__desc {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  margin: 0 0 18px 0;
+}
+
+.playing-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  background: #4338ca;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.playing-card-tile:hover .playing-card__cta {
+  background: #4f46e5;
+  transform: scale(1.02);
+}
+
 /* Accessible screen reader utility */
 .sr-only {
   position: absolute;
@@ -1295,7 +1505,49 @@ a {
   max-width: 620px;
   font-size: 1.1rem;
   line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.contact__details-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  padding: 22px 24px;
   margin-bottom: 32px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact__detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact__detail-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact__detail-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.contact__detail-link {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.contact__detail-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
 }
 
 .contact__links {
@@ -1324,6 +1576,16 @@ a {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
+}
+
+.footer__collab {
+  width: 100%;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+  margin: 10px 0 0;
+  line-height: 1.5;
+  opacity: 0.85;
 }
 
 .footer__sep {

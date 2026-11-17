@@ -1,152 +1,161 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
-  <title id="t">Homelab server architecture</title>
-  <desc id="d">Public traffic reaches a portfolio site through Cloudflare and an outbound-only tunnel. Home devices use Pi-hole for DNS and a reverse proxy for private services such as Home Assistant and Portainer. Jellyfin and Uptime Kuma are planned.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 760" width="1360" height="760" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="t">Homelab architecture</title>
+  <desc id="d">Visitors reach the portfolio through Cloudflare, then an outbound-only tunnel through the 5G router to the cloudflared container and the portfolio site. Home devices use Pi-hole for DNS and Nginx Proxy Manager for HTTPS to Home Assistant, Portainer and Uptime Kuma. Matter Hub runs beside Home Assistant. Jellyfin is planned.</desc>
 
   <defs>
-    <marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f6821f"/></marker>
-    <marker id="aC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4cc9f0"/></marker>
+    <marker id="mo" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d9863a"/></marker>
+    <marker id="mb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5d9bd5"/></marker>
     <style>
-      text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-      .h1 { font-size: 30px; font-weight: 700; fill: #eef2f8; }
-      .h2 { font-size: 14px; fill: #8f99ad; }
-      .lane { font-size: 12px; font-weight: 700; letter-spacing: 1.6px; }
-      .t { font-size: 18px; font-weight: 600; fill: #eef2f8; }
-      .s { font-size: 13px; fill: #8f99ad; }
-      .lbl { font-size: 12px; fill: #b6bfd0; }
-      .pill { font-size: 9.5px; font-weight: 700; letter-spacing: 0.9px; fill: #f5b942; }
-      .cap { font-size: 12px; fill: #8f99ad; }
-      .k { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; fill: #6f7a90; }
-      .v { font-size: 14px; font-weight: 600; fill: #dfe5f0; }
+      text { font-family: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e8eaed; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .ttl { font-size: 26px; font-weight: 600; }
+      .sub { font-size: 13px; fill: #7d8793; }
+      .zone { font-size: 13px; font-weight: 600; fill: #99a2ad; }
+      .n { font-size: 15px; font-weight: 600; }
+      .d { font-size: 12px; fill: #99a2ad; }
+      .m { font-size: 11px; fill: #7d8793; }
+      .k { font-size: 11px; fill: #7d8793; }
+      .v { font-size: 11px; fill: #d5d9de; }
+      .lab { font-size: 11px; fill: #99a2ad; }
+      .sh { font-size: 12px; font-weight: 600; fill: #99a2ad; }
+      .zonebox { fill: #161a20; stroke: #2b323c; stroke-width: 1; }
+      .srv { fill: #13171c; stroke: #39414c; stroke-width: 1; }
+      .card { fill: #1c2128; stroke: #39414c; stroke-width: 1; }
+      .plan { stroke: #7d8793; stroke-dasharray: 5 4; }
+      .pub { stroke: #d9863a; stroke-width: 1.5; fill: none; }
+      .prv { stroke: #5d9bd5; stroke-width: 1.5; fill: none; }
     </style>
   </defs>
 
-  <!-- background -->
-  <rect width="1200" height="840" rx="18" fill="#0e1117"/>
+  <rect width="1360" height="760" rx="10" fill="#111418" stroke="#222831"/>
 
-  <!-- header -->
-  <text x="40" y="54" class="h1">Homelab Architecture</text>
-  <text x="40" y="80" class="h2">Self-hosted services on Ubuntu Server, Docker and Cloudflare</text>
+  <!-- title -->
+  <text x="30" y="52" class="ttl">Homelab architecture</text>
+  <text x="30" y="78" class="sub mono">harsh-upadhyay.com · Docker Compose on Ubuntu Server</text>
 
   <!-- legend -->
-  <g>
-    <circle cx="722" cy="52" r="5" fill="#3ddc97"/>
-    <text x="734" y="56" class="lbl">Live</text>
-    <rect x="792" y="45" width="22" height="14" rx="4" fill="none" stroke="#f5b942" stroke-width="1.5" stroke-dasharray="4 3"/>
-    <text x="822" y="56" class="lbl">Planned</text>
-    <line x1="896" y1="52" x2="926" y2="52" stroke="#f6821f" stroke-width="2.5"/>
-    <text x="934" y="56" class="lbl">Public path</text>
-    <line x1="1032" y1="52" x2="1062" y2="52" stroke="#4cc9f0" stroke-width="2.5"/>
-    <text x="1070" y="56" class="lbl">Private (LAN)</text>
-  </g>
+  <line x1="900" y1="46" x2="924" y2="46" class="pub"/>
+  <text x="932" y="50" class="lab mono">public path</text>
+  <line x1="1032" y1="46" x2="1056" y2="46" class="prv"/>
+  <text x="1064" y="50" class="lab mono">home network only</text>
+  <rect x="1196" y="39" width="24" height="14" rx="3" fill="none" class="card plan"/>
+  <text x="1228" y="50" class="lab mono">planned</text>
 
-  <!-- lane labels -->
-  <text x="60" y="124" class="lane" fill="#f6821f">PUBLIC PATH</text>
-  <text x="400" y="124" class="lane" fill="#4cc9f0">PRIVATE · HOME NETWORK ONLY</text>
+  <!-- zones -->
+  <rect x="30" y="120" width="220" height="310" rx="8" class="zonebox"/>
+  <text x="46" y="144" class="zone">Internet</text>
+  <rect x="280" y="120" width="1050" height="580" rx="8" class="zonebox"/>
+  <text x="296" y="144" class="zone">Home network</text>
 
-  <!-- server zone -->
-  <rect x="40" y="392" width="1120" height="398" rx="20" fill="#11151c" stroke="#2a3242" stroke-width="1.5"/>
-  <rect x="258" y="380" width="236" height="24" rx="12" fill="#0e1117" stroke="#2a3242" stroke-width="1.5"/>
-  <text x="274" y="397" font-size="13" font-weight="600" fill="#c9d1e0" style="font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">need4speed · Ubuntu Server</text>
+  <!-- internet column -->
+  <rect x="50" y="160" width="180" height="64" rx="6" class="card"/>
+  <text x="64" y="186" class="n">Visitors</text>
+  <text x="64" y="206" class="d">any browser, any network</text>
 
-  <!-- ===== PUBLIC LANE ===== -->
-  <!-- Visitors -->
-  <rect x="60" y="140" width="280" height="70" rx="14" fill="#161b24" stroke="#3a4357" stroke-width="1.5"/>
-  <text x="80" y="172" class="t">Visitors</text>
-  <text x="80" y="194" class="s">Recruiters · browsers · mobile</text>
+  <rect x="50" y="290" width="180" height="110" rx="6" class="card"/>
+  <text x="64" y="316" class="n">Cloudflare</text>
+  <text x="64" y="337" class="d">DNS · TLS</text>
+  <text x="64" y="354" class="d">DDoS protection</text>
+  <text x="64" y="382" class="m mono">harsh-upadhyay.com</text>
 
-  <!-- Cloudflare -->
-  <rect x="60" y="256" width="280" height="70" rx="14" fill="#161b24" stroke="#f6821f" stroke-opacity="0.75" stroke-width="1.5"/>
-  <text x="80" y="288" class="t">Cloudflare</text>
-  <text x="80" y="310" class="s">DNS · TLS · DDoS protection</text>
+  <path d="M140 224V288" class="pub" marker-end="url(#mo)"/>
+  <text x="150" y="261" class="lab mono">HTTPS</text>
 
-  <!-- cloudflared -->
-  <rect x="60" y="436" width="280" height="70" rx="14" fill="#161b24" stroke="#f6821f" stroke-opacity="0.75" stroke-width="1.5"/>
-  <circle cx="324" cy="455" r="9" fill="#3ddc97" opacity="0.18"/><circle cx="324" cy="455" r="5" fill="#3ddc97"/>
-  <text x="80" y="468" class="t">cloudflared</text>
-  <text x="80" y="490" class="s">Tunnel connector (outbound)</text>
+  <!-- host panel -->
+  <rect x="30" y="450" width="220" height="250" rx="8" class="zonebox"/>
+  <text x="46" y="476" class="zone">Host</text>
+  <text x="46" y="502" class="k mono">OS</text><text x="120" y="502" class="v mono">Ubuntu 26.04 LTS</text>
+  <text x="46" y="522" class="k mono">CPU</text><text x="120" y="522" class="v mono">i5-10400F, 6C/12T</text>
+  <text x="46" y="542" class="k mono">RAM</text><text x="120" y="542" class="v mono">32 GB</text>
+  <text x="46" y="562" class="k mono">Disk</text><text x="120" y="562" class="v mono">98 GB (NVMe)</text>
+  <line x1="46" y1="578" x2="234" y2="578" stroke="#2b323c"/>
+  <text x="46" y="598" class="sh">Snapshot, 16 Nov 2026</text>
+  <text x="46" y="622" class="k mono">CPU</text><text x="120" y="622" class="v mono">3%</text>
+  <text x="46" y="642" class="k mono">RAM</text><text x="120" y="642" class="v mono">2.1 / 30.6 GB</text>
+  <text x="46" y="662" class="k mono">Disk</text><text x="120" y="662" class="v mono">23 / 98 GB</text>
+  <text x="46" y="682" class="k mono">Containers</text><text x="120" y="682" class="v mono">8 running</text>
 
-  <!-- Portfolio -->
-  <rect x="60" y="556" width="280" height="70" rx="14" fill="#161b24" stroke="#f6821f" stroke-opacity="0.75" stroke-width="1.5"/>
-  <circle cx="324" cy="575" r="9" fill="#3ddc97" opacity="0.18"/><circle cx="324" cy="575" r="5" fill="#3ddc97"/>
-  <text x="80" y="588" class="t">Portfolio site</text>
-  <text x="80" y="610" class="s">Nginx · static HTML/CSS/JS</text>
+  <!-- home devices + router -->
+  <rect x="300" y="160" width="1010" height="64" rx="6" class="card"/>
+  <text x="314" y="186" class="n">Home devices</text>
+  <text x="314" y="206" class="d">Mac · iPhone · iPad kiosk · Google Nest Mini · smart lights</text>
 
-  <!-- public arrows -->
-  <line x1="200" y1="210" x2="200" y2="254" stroke="#f6821f" stroke-width="2" marker-end="url(#aO)"/>
-  <text x="212" y="237" class="lbl">HTTPS</text>
-  <line x1="200" y1="326" x2="200" y2="434" stroke="#f6821f" stroke-width="2" marker-end="url(#aO)"/>
-  <text x="212" y="366" class="lbl">Outbound-only tunnel</text>
-  <line x1="200" y1="506" x2="200" y2="554" stroke="#f6821f" stroke-width="2" marker-end="url(#aO)"/>
+  <rect x="300" y="290" width="190" height="64" rx="6" class="card"/>
+  <text x="314" y="316" class="n">5G router</text>
+  <text x="314" y="336" class="d">gateway · no open ports</text>
 
-  <!-- ===== PRIVATE LANE ===== -->
-  <!-- Home devices -->
-  <rect x="400" y="140" width="760" height="70" rx="14" fill="#161b24" stroke="#3a4357" stroke-width="1.5"/>
-  <text x="420" y="172" class="t">Home devices</text>
-  <text x="420" y="194" class="s">Mac · iPhone · iPad kiosk · Google Nest Mini · smart lights · 5G router</text>
+  <!-- tunnel path -->
+  <path d="M230 322H298" class="pub" marker-end="url(#mo)"/>
 
-  <!-- Pi-hole -->
-  <rect x="400" y="436" width="240" height="70" rx="14" fill="#161b24" stroke="#4cc9f0" stroke-opacity="0.7" stroke-width="1.5"/>
-  <circle cx="624" cy="455" r="9" fill="#3ddc97" opacity="0.18"/><circle cx="624" cy="455" r="5" fill="#3ddc97"/>
-  <text x="420" y="468" class="t">Pi-hole</text>
-  <text x="420" y="490" class="s">Network DNS · ad blocking</text>
+  <!-- server box -->
+  <rect x="290" y="380" width="1030" height="288" rx="8" class="srv"/>
+  <text x="1300" y="402" text-anchor="end" class="zone">need4speed · Docker host</text>
 
-  <!-- NPM -->
-  <rect x="700" y="436" width="440" height="70" rx="14" fill="#161b24" stroke="#4cc9f0" stroke-opacity="0.7" stroke-width="1.5"/>
-  <circle cx="1124" cy="455" r="9" fill="#3ddc97" opacity="0.18"/><circle cx="1124" cy="455" r="5" fill="#3ddc97"/>
-  <text x="720" y="468" class="t">Nginx Proxy Manager</text>
-  <text x="720" y="490" class="s">Reverse proxy · wildcard HTTPS (Let's Encrypt)</text>
+  <!-- tunnel into the server (drawn after the box so it stays visible) -->
+  <path d="M405 354V428" class="pub" marker-end="url(#mo)"/>
+  <text x="415" y="410" class="lab mono">outbound-only tunnel</text>
 
-  <!-- private arrows from devices -->
-  <line x1="520" y1="210" x2="520" y2="434" stroke="#4cc9f0" stroke-width="2" marker-end="url(#aC)"/>
-  <text x="532" y="300" class="lbl">DNS lookups</text>
-  <line x1="1060" y1="210" x2="1060" y2="434" stroke="#4cc9f0" stroke-width="2" marker-end="url(#aC)"/>
-  <text x="1048" y="300" class="lbl" text-anchor="end">HTTPS (LAN only)</text>
+  <!-- row 1 -->
+  <rect x="310" y="430" width="190" height="76" rx="6" class="card"/>
+  <text x="324" y="456" class="n">cloudflared</text>
+  <text x="324" y="476" class="d">tunnel connector</text>
+  <text x="324" y="494" class="m mono">21 MB RAM</text>
 
-  <!-- bus from NPM to services -->
-  <line x1="920" y1="506" x2="920" y2="541" stroke="#4cc9f0" stroke-width="2"/>
-  <line x1="485" y1="541" x2="1055" y2="541" stroke="#4cc9f0" stroke-width="2"/>
-  <line x1="485" y1="541" x2="485" y2="574" stroke="#4cc9f0" stroke-width="2" marker-end="url(#aC)"/>
-  <line x1="675" y1="541" x2="675" y2="574" stroke="#4cc9f0" stroke-width="2" marker-end="url(#aC)"/>
-  <line x1="865" y1="541" x2="865" y2="574" stroke="#4cc9f0" stroke-width="2" marker-end="url(#aC)"/>
-  <line x1="1055" y1="541" x2="1055" y2="574" stroke="#4cc9f0" stroke-width="2" marker-end="url(#aC)"/>
+  <rect x="540" y="430" width="140" height="76" rx="6" class="card"/>
+  <text x="554" y="456" class="n">Pi-hole</text>
+  <text x="554" y="476" class="d">DNS filtering</text>
+  <text x="554" y="494" class="m mono">35 MB RAM</text>
 
-  <!-- Home Assistant (live) -->
-  <rect x="400" y="576" width="170" height="90" rx="14" fill="#161b24" stroke="#4cc9f0" stroke-opacity="0.7" stroke-width="1.5"/>
-  <circle cx="554" cy="595" r="9" fill="#3ddc97" opacity="0.18"/><circle cx="554" cy="595" r="5" fill="#3ddc97"/>
-  <text x="416" y="628" class="t">Home Assistant</text>
-  <text x="416" y="650" class="s">Smart-home hub</text>
+  <rect x="850" y="430" width="450" height="76" rx="6" class="card"/>
+  <text x="864" y="456" class="n">Nginx Proxy Manager</text>
+  <text x="864" y="476" class="d">reverse proxy · wildcard HTTPS</text>
+  <text x="864" y="494" class="m mono">149 MB RAM</text>
 
-  <!-- Portainer (live) -->
-  <rect x="590" y="576" width="170" height="90" rx="14" fill="#161b24" stroke="#4cc9f0" stroke-opacity="0.7" stroke-width="1.5"/>
-  <circle cx="744" cy="595" r="9" fill="#3ddc97" opacity="0.18"/><circle cx="744" cy="595" r="5" fill="#3ddc97"/>
-  <text x="606" y="628" class="t">Portainer</text>
-  <text x="606" y="650" class="s">Docker management</text>
+  <!-- row 2 -->
+  <rect x="310" y="560" width="190" height="76" rx="6" class="card"/>
+  <text x="324" y="586" class="n">Portfolio site</text>
+  <text x="324" y="606" class="d">nginx · static HTML/CSS/JS</text>
+  <text x="324" y="624" class="m mono">12 MB RAM</text>
 
-  <!-- Jellyfin (planned) -->
-  <rect x="780" y="576" width="170" height="90" rx="14" fill="#161b24" stroke="#f5b942" stroke-width="1.5" stroke-dasharray="6 5"/>
-  <rect x="872" y="586" width="66" height="18" rx="9" fill="none" stroke="#f5b942" stroke-opacity="0.8"/>
-  <text x="905" y="598.5" class="pill" text-anchor="middle">PLANNED</text>
-  <text x="796" y="628" class="t">Jellyfin</text>
-  <text x="796" y="650" class="s">Media server</text>
+  <rect x="540" y="560" width="140" height="76" rx="6" class="card"/>
+  <text x="554" y="586" class="n">Home Assistant</text>
+  <text x="554" y="606" class="d">smart-home hub</text>
+  <text x="554" y="624" class="m mono">545 MB RAM</text>
 
-  <!-- Uptime Kuma (planned) -->
-  <rect x="970" y="576" width="170" height="90" rx="14" fill="#161b24" stroke="#f5b942" stroke-width="1.5" stroke-dasharray="6 5"/>
-  <rect x="1062" y="586" width="66" height="18" rx="9" fill="none" stroke="#f5b942" stroke-opacity="0.8"/>
-  <text x="1095" y="598.5" class="pill" text-anchor="middle">PLANNED</text>
-  <text x="986" y="628" class="t">Uptime Kuma</text>
-  <text x="986" y="650" class="s">Uptime monitoring</text>
+  <rect x="695" y="560" width="140" height="76" rx="6" class="card"/>
+  <text x="709" y="586" class="n">Matter Hub</text>
+  <text x="709" y="606" class="d">Matter bridge</text>
+  <text x="709" y="624" class="m mono">198 MB RAM</text>
 
-  <!-- platform strip -->
-  <rect x="60" y="704" width="1080" height="56" rx="14" fill="#161b24" stroke="#2a3242" stroke-width="1.5"/>
-  <text x="84" y="724" class="k">RUNTIME</text>
-  <text x="84" y="746" class="v">Docker Compose</text>
-  <text x="344" y="724" class="k">NETWORK</text>
-  <text x="344" y="746" class="v">Static LAN address · 5G router</text>
-  <text x="624" y="724" class="k">DATA</text>
-  <text x="624" y="746" class="v">Bind-mounted volumes</text>
-  <text x="904" y="724" class="k">SECURITY</text>
-  <text x="904" y="746" class="v">Wildcard TLS · no open ports</text>
+  <rect x="850" y="560" width="140" height="76" rx="6" class="card"/>
+  <text x="864" y="586" class="n">Portainer</text>
+  <text x="864" y="606" class="d">Docker UI</text>
+  <text x="864" y="624" class="m mono">93 MB RAM</text>
 
-  <!-- caption -->
-  <text x="600" y="818" class="cap" text-anchor="middle">Public traffic enters through an outbound-only tunnel, so no router ports are open. Admin tools are reachable on the home network only.</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0NDhkYjQxYy1hYTY2LTQ5Y2YtYjUzOS0xMWY0NGY2ZmQ3NTMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOCIhL/sxgrkObRJ/5D64QgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5MjJiNjExYS1lYzhlLTRjOTYtYmYwOS1iZmJkYTlhMDNjMzlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNovU5SpPe372h4n5B4WTNBpgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggKp86XLFpZ7ZEpLxum4ZcUoUg7Qi4se9hijYU2MPHqQGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPA2oAmExXqyAczzCIN6l00AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICJH/xbbhi3GsxvL7sUpyXxIGNSMkMrpBkT+f0vCcZVUZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSTRZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ0OGRiNDFjLWFhNjYtNDljZi1iNTM5LTExZjQ0ZjZmZDc1My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmRjZTcyMDZmLWI3ZDktNGZjZS1iNTc0LTRmMjlmOWVmYjBmZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAqnzpcsWlntkSkvG6bhlxShSDtCLix72GKNhTYw8epAaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggmMLCME2x27wj6XYzkiLR4i5fuPL0ca+tjIld9u+q55CiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg84dOITCal5UV4VqUuu4hzn8ROXC4n3zlc9wYSNJNo5J0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNDKPpozD74ioErh/p1Q5XKTA2yWpiDj9eYKFMFNLam1gj5eRYx/ZHw642/ADJP+bQs7EdkU7gHAXGI3Lb9GFUs=</c2pa:manifest></metadata></svg>
+  <rect x="1005" y="560" width="140" height="76" rx="6" class="card plan"/>
+  <text x="1019" y="586" class="n">Jellyfin</text>
+  <text x="1019" y="606" class="d">media server</text>
+  <text x="1019" y="624" class="m mono">planned</text>
+
+  <rect x="1160" y="560" width="140" height="76" rx="6" class="card"/>
+  <text x="1174" y="586" class="n">Uptime Kuma</text>
+  <text x="1174" y="606" class="d">uptime monitoring</text>
+  <text x="1174" y="624" class="m mono">142 MB RAM</text>
+
+  <!-- connectors inside the server -->
+  <path d="M405 506V558" class="pub" marker-end="url(#mo)"/>
+  <path d="M680 598H695" class="prv"/>
+  <path d="M1075 506V538M610 538H1230" class="prv"/>
+  <path d="M610 538V558" class="prv" marker-end="url(#mb)"/>
+  <path d="M920 538V558" class="prv" marker-end="url(#mb)"/>
+  <path d="M1075 538V558" class="prv" stroke-dasharray="4 3" marker-end="url(#mb)"/>
+  <path d="M1230 538V558" class="prv" marker-end="url(#mb)"/>
+
+  <!-- home devices to services -->
+  <path d="M610 224V428" class="prv" marker-end="url(#mb)"/>
+  <text x="620" y="318" class="lab mono">DNS</text>
+  <path d="M950 224V428" class="prv" marker-end="url(#mb)"/>
+  <text x="960" y="318" class="lab mono">HTTPS (LAN)</text>
+
+  <text x="30" y="738" class="m mono">RAM per container is idle usage from Glances, 16 Nov 2026.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphMjRjYTkzYi1lMWZkLTQwYTItYTUxYi0zMjFlYTM0MGQ1ZGMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEEQAc1xrgitt44pzxPTU2YAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowNjg1MGQ4ZS03NjVkLTQxNTAtOTIyNS05ZDY3MmYyNGJhYWVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoStVXzRYNCWESiW6rCelXwwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg8aZJrHEn+dJyYUenK0FvYl6B5xlrrtjx7mtFVd/QrEikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNQBlCVqrFY3fSP2EL6paJYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDaghBx6U0A2FO4Sr36LCS+p6F7YVP5tK7bxpYfihVqlZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSG3Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmEyNGNhOTNiLWUxZmQtNDBhMi1hNTFiLTMyMWVhMzQwZDVkYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjczYmMwZjM1LTFlOGEtNDMxNC04MmIxLTE4MTUwZmZkNDY1ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDxpkmscSf50nJhR6crQW9iXoHnGWuu2PHua0VV39CsSKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgggwkWv6KSaBlIMS0tg92NJBhyAZ/ivHSEO3g/eHFfi2WiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggeMpfx9u16Me5KiODybyOJji6LV+oJDDKtk6al2mcxzJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLWcQ4iJnMIADNx6rqRMl07h269ngRkd2SsPkRh2tljbfq1SOEMOxvySzSPxBa3U72YkSSpY6JNLMadfQA28pk8=</c2pa:manifest></metadata></svg>

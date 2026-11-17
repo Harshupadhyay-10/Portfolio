@@ -129,7 +129,8 @@
   const contactLinks = $("#contact-links");
   if (contactLinks && P.links) {
     contactLinks.innerHTML = "";
-    if (P.links.email) contactLinks.append(link(`mailto:${P.links.email}`, "Email", "btn btn--primary"));
+    if (P.links.email) contactLinks.append(link(`mailto:${P.links.email}`, "Send Email →", "btn btn--primary"));
+    if (P.links.phone) contactLinks.append(link(`tel:${P.links.phone.replace(/\s+/g, '')}`, "Call Phone", "btn"));
     if (P.links.github) contactLinks.append(link(P.links.github, "GitHub ↗", "btn"));
     if (P.links.linkedin) contactLinks.append(link(P.links.linkedin, "LinkedIn ↗", "btn"));
     if (P.links.resume) contactLinks.append(link(P.links.resume, "Résumé ↗", "btn"));
@@ -141,13 +142,16 @@
     const saved = localStorage.getItem("theme");
     if (saved) root.dataset.theme = saved;
   } catch {}
-  $("#theme-toggle").addEventListener("click", () => {
-    const isDark =
-      root.dataset.theme === "dark" ||
-      (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
-    root.dataset.theme = isDark ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
-  });
+  const themeToggleBtn = $("#theme-toggle");
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      const isDark =
+        root.dataset.theme === "dark" ||
+        (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+      root.dataset.theme = isDark ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+    });
+  }
 
   // Fade sections in on scroll
   const io = new IntersectionObserver(

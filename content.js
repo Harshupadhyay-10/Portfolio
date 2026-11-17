@@ -13,8 +13,9 @@ window.PORTFOLIO = {
   links: {
     github: "https://github.com/Harshupadhyay-10",
     linkedin: "https://www.linkedin.com/in/harsh-upadhyay-se",
-    email: "harshupadhyay.ireland@gmail.com",
-    resume: "", // TODO: add a public PDF (no phone number or referee details) at assets/resume.pdf
+    email: "contact@harsh-upadhyay.com",
+    phone: "+353 89 200 4810",
+    resume: "", // TODO: add a public PDF at assets/resume.pdf
   },
 
   about: [
@@ -171,4 +172,7 @@ window.PORTFOLIO = {
     "JPMorganChase Software Engineering Job Simulation",
     "Python Bootcamp",
   ],
+
+  footerCollab:
+    "Vibe-coded by Claude and Antigravity under patient human supervision (who had to remind them repeatedly not to drop the 3D desk into the void).",
 };

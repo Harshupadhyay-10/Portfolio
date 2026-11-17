@@ -40,5 +40,5 @@ Open `index.html` directly, or run `python3 -m http.server 8000`.
 - Must support light and dark mode via the existing tokens.
 - Respect `prefers-reduced-motion`.
 - Don't invent facts about the owner (jobs, metrics, dates). Leave a `TODO` instead.
-- Never commit secrets, phone numbers, or anyone's email other than the public
-  contact email already in `content.js`. Never publish referees' details.
+- Never commit secrets, or any phone number or email other than the owner's public
+  contact phone and email already in `content.js`. Never publish referees' details.

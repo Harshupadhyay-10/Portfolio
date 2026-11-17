@@ -65,10 +65,10 @@
         <!-- Floating Workstation Camera HUD -->
         <div class="workstation-hud mono" aria-label="Workstation View Controls">
           <div class="hud-group">
-            <button class="hud-btn is-active" id="btn-cam-pegboard" type="button" title="Zoom in to Pegboard View">
+            <button class="hud-btn" id="btn-cam-pegboard" type="button" title="Zoom in to Pegboard View">
               <span class="hud-btn__icon">📌</span> Pegboard
             </button>
-            <button class="hud-btn" id="btn-cam-desk" type="button" title="Zoom out to Full Workstation Overview">
+            <button class="hud-btn is-active" id="btn-cam-desk" type="button" title="Zoom out to Full Workstation Overview">
               <span class="hud-btn__icon">🖥️</span> Desk
             </button>
             <button class="hud-btn" id="btn-desk-lamp" type="button" title="Toggle Desk Lamp Light">
@@ -86,6 +86,41 @@
         <div class="workstation-stage" id="workstation-stage">
           <!-- True 3D WebGL Canvas (Three.js 1st-Person Workstation & Pegboard) -->
           <canvas id="workstation-canvas" class="workstation-canvas"></canvas>
+
+          <!-- Playing Card Pop-out Overlay with Background Blur -->
+          <div id="pegboard-card-overlay" class="pegboard-card-overlay" aria-hidden="true">
+            <div class="pegboard-card-scrim" id="pcard-scrim"></div>
+            <a id="playing-card-tile" href="#about" class="playing-card-tile" aria-label="Selected Pegboard Card">
+              <!-- Top-Left Pip -->
+              <div class="playing-card__pip playing-card__pip--top mono">
+                <span class="pip-num" id="pcard-pip-top">01</span>
+                <span class="pip-suit" id="pcard-suit-top">♠</span>
+              </div>
+
+              <!-- Top-Right Close Button -->
+              <button type="button" id="pcard-close-btn" class="playing-card__close-btn" aria-label="Close card and return to pegboard" title="Close card (Esc)">×</button>
+
+              <!-- Card Inner Content -->
+              <div class="playing-card__inner">
+                <div class="playing-card__badge mono" id="pcard-badge">01 PLAYING CARD TILE</div>
+                <div class="playing-card__emblem" id="pcard-emblem" aria-hidden="true">♠</div>
+                <h3 class="playing-card__title mono" id="pcard-title">ABOUT</h3>
+                <h4 class="playing-card__sub mono" id="pcard-sub">Full-Stack SWE</h4>
+                <div class="playing-card__divider"></div>
+                <p class="playing-card__desc" id="pcard-desc">MSc Software Engineering graduate focused on cloud infrastructure, distributed systems security, and high-reliability APIs.</p>
+                <span class="playing-card__cta mono">
+                  <span>CLICK TO OPEN SECTION</span>
+                  <span class="cta-arrow" aria-hidden="true">↓</span>
+                </span>
+              </div>
+
+              <!-- Bottom-Right Pip -->
+              <div class="playing-card__pip playing-card__pip--bottom mono">
+                <span class="pip-num" id="pcard-pip-bottom">01</span>
+                <span class="pip-suit" id="pcard-suit-bottom">♠</span>
+              </div>
+            </a>
+          </div>
 
           <!-- Accessible Screen Reader Navigation for Pegboard Slots -->
           <nav class="sr-only" aria-label="Workstation Pegboard Sections">
@@ -289,9 +324,9 @@
           <div class="homelab__infra-head">
             <div class="homelab__infra-title mono">
               <span class="terminal-dot"></span>
-              <span>topology://need4speed.lan · Ubuntu Server</span>
+              <span>topology://harsh-upadhyay.com · need4speed (Ubuntu 24.04)</span>
             </div>
-            <span class="homelab__infra-badge mono">Live Topology</span>
+            <span class="homelab__infra-badge mono">8 Running Containers</span>
           </div>
 
           <div class="homelab__infra-content">
@@ -300,14 +335,14 @@
               <figure class="homelab__diagram-figure">
                 <img
                   src="assets/server-architecture.svg"
-                  alt="Homelab server architecture diagram for need4speed Ubuntu Server, showing public Cloudflare tunnel path and private LAN services"
+                  alt="Homelab server architecture diagram for harsh-upadhyay.com on need4speed Ubuntu Server, showing public Cloudflare tunnel and private home network services"
                   class="homelab__diagram-img"
-                  width="1200"
-                  height="840"
+                  width="1360"
+                  height="760"
                   loading="lazy"
                 />
                 <figcaption class="homelab__diagram-caption mono">
-                  <span>Architecture topology: Ubuntu Server · Docker · Cloudflare</span>
+                  <span>Architecture topology: harsh-upadhyay.com · Docker Compose on Ubuntu Server (need4speed)</span>
                   <a href="assets/server-architecture.svg" target="_blank" rel="noopener noreferrer" class="homelab__diagram-link">View Full SVG ↗</a>
                 </figcaption>
               </figure>
@@ -317,24 +352,37 @@
                   <span>View raw ASCII topology</span>
                   <span class="ascii-arrow" aria-hidden="true">▾</span>
                 </summary>
-                <pre class="homelab__ascii-diagram mono"><code>+-----------------------------------------------------------------------------------+
-|                         LOCAL AREA NETWORK (10.0.1.0/24)                          |
-|                                                                                   |
-|  [ ISP Gateway / Router ]  ---(DNS Traffic Port 53)--->  [ Pi-hole DNS Sinkhole ] |
-|            |                                                         |            |
-|            +-----------------------(Gigabit LAN)--------------------+            |
-|                                    |                                              |
-|                                    v                                              |
-|  +-----------------------------------------------------------------------------+  |
-|  | HOME SERVER NODE (need4speed · Ubuntu Server + Docker)                       |  |
-|  |                                                                             |  |
-|  |  [ Edge Ingress ]            [ Private LAN Gateway ]     [ Containers ]     |  |
-|  |  +- Cloudflare Tunnel        +- Nginx Proxy Manager      +- Home Assistant  |  |
-|  |  +- Outbound HTTPS only      +- Pi-hole (Port 53)        +- Portainer       |  |
-|  |                                                                             |  |
-|  |  [ Runtime ] Docker Compose · Bridge Networks · Persistent Volumes          |  |
-|  +-----------------------------------------------------------------------------+  |
-+-----------------------------------------------------------------------------------+</code></pre>
+                <pre class="homelab__ascii-diagram mono"><code>+---------------------------------------------------------------------------------------------------------+
+|                                    HOMELAB ARCHITECTURE &amp; TOPOLOGY                                      |
++---------------------------------------------------------------------------------------------------------+
+|                                                                                                         |
+|  [ PUBLIC TRAFFIC (WAN) ]                              [ PRIVATE HOME NETWORK (LAN) ]                   |
+|  Visitors · Browsers · Mobile                          Mac · iPhone · iPad · Nest Mini · IoT            |
+|            |                                                        |                                   |
+|            v (HTTPS)                                                v                                   |
+|  [ Cloudflare Edge ] (DNS · TLS · DDoS)                [ 5G Gateway / Router ]                          |
+|            |                                                        |                                   |
+|            | (Outbound Tunnel only)                                 +------------------+                |
+|            |                                                        | (DNS Port 53)    | (HTTPS LAN)    |
+|            |                                                        v                  v                |
+|            |                                            [ Pi-hole Sinkhole ]   [ Nginx Proxy Manager ]  |
+|            |                                            (Ad blocking · DNS)    (Wildcard Let's Encrypt) |
+|            |                                                        |                  |                |
+|            +----------------------------+                           |                  |                |
+|                                         |                           |                  |                |
+|  +--------------------------------------v---------------------------v------------------v-------------+  |
+|  | HOST NODE: need4speed · Ubuntu Server (Docker Compose Runtime · Zero Open Ports)                  |  |
+|  |                                                                                                   |  |
+|  |  [ Public Container Stack ]              [ Private Container Services ]                           |  |
+|  |  +-- cloudflared (Tunnel connector)      +-- Home Assistant (Smart-home hub · 545 MB)             |  |
+|  |  |   |                                   +-- Matter Hub (Matter bridge · 198 MB)                  |  |
+|  |  +-> Portfolio site (Nginx static)       +-- Portainer (Docker management · 93 MB)                |  |
+|  |                                          +-- Uptime Kuma (Uptime monitoring · 142 MB)             |  |
+|  |                                          +-- Jellyfin (Media server · planned)                    |  |
+|  |                                                                                                   |  |
+|  |  [ Infrastructure ] Docker Compose · Static LAN · Bind-mounted Storage · Zero Open Ingress Ports   |  |
+|  +---------------------------------------------------------------------------------------------------+  |
++---------------------------------------------------------------------------------------------------------+</code></pre>
               </details>
             </div>
 
@@ -388,8 +436,29 @@
           </div>
           <p class="contact__text">
             I am actively looking for software engineering roles and distributed systems challenges.
-            Whether you have an opening on your engineering team or would like to discuss cloud infrastructure, send me a message directly.
+            Whether you have an opening on your engineering team or would like to discuss cloud infrastructure, reach out directly.
           </p>
+
+          <!-- Contact Details Card -->
+          <div class="contact__details-card">
+            <div class="contact__detail-item">
+              <span class="contact__detail-label mono">Name</span>
+              <span class="contact__detail-value">Harsh Upadhyay</span>
+            </div>
+            <div class="contact__detail-item">
+              <span class="contact__detail-label mono">Phone</span>
+              <a href="tel:+353892004810" class="contact__detail-value contact__detail-link mono">+353 89 200 4810</a>
+            </div>
+            <div class="contact__detail-item">
+              <span class="contact__detail-label mono">Email</span>
+              <a href="mailto:contact@harsh-upadhyay.com" class="contact__detail-value contact__detail-link mono">contact@harsh-upadhyay.com</a>
+            </div>
+            <div class="contact__detail-item">
+              <span class="contact__detail-label mono">Location</span>
+              <span class="contact__detail-value">Athlone, Ireland</span>
+            </div>
+          </div>
+
           <div id="contact-links" class="contact__links"></div>
         </div>
       </section>
@@ -403,13 +472,14 @@
           <span class="footer__sep">·</span>
           <span>Crafted in Athlone, Ireland</span>
         </div>
+        <p class="footer__collab mono" data-bind="footerCollab"></p>
         <div class="footer__links">
           <a href="#top" class="footer__back-top" aria-label="Back to top">Back to top ↑</a>
         </div>
       </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="assets/three.min.js"></script>
     <script src="workstation3d.js"></script>
     <script src="content.js"></script>
     <script src="script.js"></script>

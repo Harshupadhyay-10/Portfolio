@@ -40,8 +40,8 @@
   let CAM_OVERVIEW_POS = new THREE.Vector3(0, 0.95, 2.5);
   let CAM_OVERVIEW_TARGET = new THREE.Vector3(0, 0.38, -0.6);
 
-  let CAM_PEGBOARD_POS = new THREE.Vector3(0, 0.04, 0.85);
-  let CAM_PEGBOARD_TARGET = new THREE.Vector3(0, 0.04, -1.85);
+  let CAM_PEGBOARD_POS = new THREE.Vector3(0, 1.42, 2.35);
+  let CAM_PEGBOARD_TARGET = new THREE.Vector3(0, 1.34, -1.85);
 
   let currentCamPos = CAM_OVERVIEW_POS.clone();
   let currentTarget = CAM_OVERVIEW_TARGET.clone();
@@ -66,24 +66,24 @@
       CAM_OVERVIEW_POS.set(0, 1.15, 3.9);
       CAM_OVERVIEW_TARGET.set(0, 0.35, -0.6);
 
-      CAM_PEGBOARD_POS.set(0, 0.04, 2.05);
-      CAM_PEGBOARD_TARGET.set(0, 0.04, -1.85);
+      CAM_PEGBOARD_POS.set(0, 1.55, 3.40);
+      CAM_PEGBOARD_TARGET.set(0, 1.34, -1.85);
     } else if (aspect < 1.25) {
       // Tablet / square screen
       camera.fov = 52;
       CAM_OVERVIEW_POS.set(0, 1.05, 3.2);
       CAM_OVERVIEW_TARGET.set(0, 0.38, -0.6);
 
-      CAM_PEGBOARD_POS.set(0, 0.04, 1.25);
-      CAM_PEGBOARD_TARGET.set(0, 0.04, -1.85);
+      CAM_PEGBOARD_POS.set(0, 1.48, 2.85);
+      CAM_PEGBOARD_TARGET.set(0, 1.34, -1.85);
     } else {
       // Desktop widescreen
       camera.fov = 44;
       CAM_OVERVIEW_POS.set(0, 0.95, 2.5);
       CAM_OVERVIEW_TARGET.set(0, 0.38, -0.6);
 
-      CAM_PEGBOARD_POS.set(0, 0.04, 0.85);
-      CAM_PEGBOARD_TARGET.set(0, 0.04, -1.85);
+      CAM_PEGBOARD_POS.set(0, 1.42, 2.35);
+      CAM_PEGBOARD_TARGET.set(0, 1.34, -1.85);
     }
 
     camera.updateProjectionMatrix();
@@ -713,6 +713,7 @@
   armGroup.add(rightVesa);
 
   deskGroup.add(armGroup);
+  deskGroup.position.y = 0;
   scene.add(deskGroup);
 
   // ── 4. Authentic Off-White Pegboard on the Back Wall ─────────
@@ -885,20 +886,6 @@
     ctxLabel.font = "bold 62px 'JetBrains Mono', monospace";
     ctxLabel.fillText(namePart, 178, 152);
 
-    // Category Tag on right side (crisp high-contrast slate)
-    if (width > 0.6) {
-      ctxLabel.fillStyle = "#94a3b8";
-      ctxLabel.font = "bold 34px 'JetBrains Mono', monospace";
-      ctxLabel.textAlign = "right";
-      ctxLabel.fillText(tag, 915, 148);
-
-      // Clean interactive arrow
-      ctxLabel.fillStyle = "#818cf8";
-      ctxLabel.font = "bold 44px 'JetBrains Mono', monospace";
-      ctxLabel.fillText("→", 975, 150);
-      ctxLabel.textAlign = "start";
-    }
-
     const frontLabelTexture = new THREE.CanvasTexture(frontLabelCanvas);
     frontLabelTexture.minFilter = THREE.LinearFilter;
     frontLabelTexture.magFilter = THREE.LinearFilter;
@@ -918,94 +905,24 @@
     binGroup.position.set(0, 0, 0.02);
     containerGroup.add(binGroup);
 
-    // 5.3 The Pop-Out Dossier Card
-    // In resting state: Clean folder tucked down inside the box (NO text, NO clutter).
-    // On hover: Glides UP and FORWARD out of the box revealing full details!
+    // 5.3 Dossier Folder Card inside bin
+    // Sleek physical card sitting in the storage container, with no text clutter on the board.
     const cardCanvas = document.createElement("canvas");
     cardCanvas.width = 1024;
     cardCanvas.height = 680;
     const ctx = cardCanvas.getContext("2d");
 
-    function renderCard(isHovered) {
-      ctx.clearRect(0, 0, 1024, 680);
+    // Clean sleek dark folder appearance with accent tab
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(0, 0, 1024, 680);
+    ctx.fillStyle = "#1e293b";
+    ctx.fillRect(0, 0, 1024, 110);
+    ctx.fillStyle = "#818cf8";
+    ctx.fillRect(48, 42, 220, 26);
+    ctx.strokeStyle = "rgba(129, 140, 248, 0.35)";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(2, 2, 1020, 676);
 
-      if (!isHovered) {
-        // Resting state: Tucked inside the box, clean minimalist folder appearance
-        ctx.fillStyle = "#111827";
-        ctx.fillRect(0, 0, 1024, 680);
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(0, 0, 1024, 96);
-        ctx.fillStyle = "#6366f1";
-        ctx.fillRect(48, 32, 160, 32);
-        return;
-      }
-
-      // Hovered state: Full pop-out rich card!
-      const grad = ctx.createLinearGradient(0, 0, 0, 680);
-      grad.addColorStop(0, "#16182c");
-      grad.addColorStop(1, "#07080d");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1024, 680);
-
-      // Card Border Highlight (Vivid neon indigo glow)
-      ctx.strokeStyle = "#818cf8";
-      ctx.lineWidth = 8;
-      ctx.strokeRect(4, 4, 1016, 672);
-
-      // Top Tag Badge
-      ctx.fillStyle = "#4338ca";
-      ctx.fillRect(48, 40, 380, 60);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 30px 'JetBrains Mono', monospace";
-      ctx.fillText(tag, 68, 82);
-
-      // Main Section Title (Clean pure white)
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 60px 'JetBrains Mono', monospace";
-      ctx.fillText(title, 48, 175);
-
-      // Subtitle (Vibrant electric cyan)
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "bold 38px 'JetBrains Mono', monospace";
-      ctx.fillText(sub, 48, 238);
-
-      // Divider line
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(48, 275);
-      ctx.lineTo(976, 275);
-      ctx.stroke();
-
-      // Details / Meta text (Bright readable off-white)
-      ctx.fillStyle = "#f1f5f9";
-      ctx.font = "32px 'Inter', system-ui, -apple-system, sans-serif";
-      const words = meta.split(" ");
-      let line = "";
-      let lineY = 335;
-      words.forEach((w) => {
-        const test = line + w + " ";
-        if (ctx.measureText(test).width > 920) {
-          ctx.fillText(line, 48, lineY);
-          line = w + " ";
-          lineY += 48;
-        } else {
-          line = test;
-        }
-      });
-      ctx.fillText(line, 48, lineY);
-
-      // Bottom Click CTA Banner
-      ctx.fillStyle = "#4338ca";
-      ctx.fillRect(48, 560, 928, 76);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 34px 'JetBrains Mono', monospace";
-      ctx.textAlign = "center";
-      ctx.fillText("CLICK TO OPEN SECTION ↓", 512, 610);
-      ctx.textAlign = "start";
-    }
-
-    renderCard(false);
     const cardTexture = new THREE.CanvasTexture(cardCanvas);
     cardTexture.minFilter = THREE.LinearFilter;
     cardTexture.magFilter = THREE.LinearFilter;
@@ -1032,16 +949,9 @@
 
     pegboardGroup.add(containerGroup);
 
-    const isTopRow = y > 0.2;
-    const isBottomRow = y < -0.2;
-    const liftY = isTopRow ? 0.0 : (isBottomRow ? 0.03 : 0.015);
-    const shiftX = x < 0 ? 0.015 : -0.015;
-
-    // Register card entry for hover pop-out animation
+    // Register card entry for pop-out animation and overlay
     const cardEntry = {
       cardMesh: cardMesh,
-      cardTexture: cardTexture,
-      renderCard: renderCard,
       originalX: 0,
       originalY: restingY,
       originalZ: restingZ,
@@ -1049,10 +959,13 @@
       targetY: restingY,
       targetZ: restingZ,
       targetScale: 0.95,
-      liftY: liftY,
-      shiftX: shiftX,
       isHovered: false,
       sectionId: sectionId,
+      title: title,
+      suit: opts.suit || "♠",
+      tag: tag,
+      sub: sub,
+      desc: opts.desc || opts.meta || "",
       containerGroup: containerGroup,
     };
     storageCards.push(cardEntry);
@@ -1063,97 +976,290 @@
     interactiveObjects.push(cardMesh, frontPanelMesh);
   }
 
-  // ── 5.4 Populate the 7 Storage Bins (Matches User Sketch) ─────
+  // ── 5.4 Populate the 7 Storage Bins ──────────────────────────
   // Left Column: About, Projects, Home Lab
   createPegStorageContainer({
     title: "01 ABOUT",
+    suit: "♠",
     tag: "BIO DOSSIER",
     sub: "Harsh Upadhyay · Full-Stack SWE",
-    meta: "MSc Software Engineering (TUS Athlone). Focused on cloud infra (AWS/Terraform), distributed worker trust, and secure APIs.",
+    desc: "MSc Software Engineering graduate (TUS Athlone). Focused on cloud infrastructure (AWS/Terraform), distributed worker trust, and secure high-reliability APIs.",
     width: 0.96,
     height: 0.38,
     x: -0.62,
-    y: 0.44,
+    y: 0.52,
     sectionId: "about",
   });
 
   createPegStorageContainer({
     title: "02 PROJECTS",
+    suit: "♣",
     tag: "SYSTEMS & CODE",
-    sub: "Evercatch & Conductor",
-    meta: "6 production systems built with Go, Python, React, AWS, Docker, and Postgres RLS. Webhook relays and live monitoring.",
+    sub: "Production Systems & Code",
+    desc: "6 production systems built with Go, Python, React, AWS, Docker, and PostgreSQL. Webhook relays, rate-limiting, and live telemetry.",
     width: 0.96,
     height: 0.38,
     x: -0.62,
-    y: 0.02,
+    y: 0.10,
     sectionId: "projects",
   });
 
   createPegStorageContainer({
     title: "05 HOME LAB",
+    suit: "♠",
     tag: "LAN INFRASTRUCTURE",
     sub: "8 Self-Hosted Services",
-    meta: "Pi-hole DNS sinkhole, Uptime Kuma cluster, Home Assistant & Matter Hub, Immich, Jellyfin, Glances telemetry.",
+    desc: "need4speed Ubuntu Server running Docker Compose. Cloudflare Tunnel, Pi-hole DNS sinkhole, Uptime Kuma cluster, and Home Assistant.",
     width: 0.96,
     height: 0.38,
     x: -0.62,
-    y: -0.40,
+    y: -0.32,
     sectionId: "homelab",
   });
 
   // Right Column: Experience, Skills, Education, Contact
   createPegStorageContainer({
     title: "03 EXPERIENCE",
+    suit: "♦",
     tag: "CAREER TIMELINE",
     sub: "AWS Cloud Intern & GenAI Fellow",
-    meta: "Terraform / VPC cloud infra at Internspot. Academic GenAI research at TUS Athlone (ended Oct 2026). Cyber-security training.",
+    desc: "Terraform / VPC cloud infra at Internspot. Academic GenAI research at TUS Athlone (ended Oct 2026). Cyber-security training and SOC practices.",
     width: 0.96,
     height: 0.38,
     x: 0.62,
-    y: 0.44,
+    y: 0.52,
     sectionId: "experience-section",
   });
 
   createPegStorageContainer({
     title: "04 SKILLS",
+    suit: "♥",
     tag: "CORE TECH MATRIX",
     sub: "Full-Stack, Cloud & DevOps",
-    meta: "Go, Python, TypeScript, React, Next.js, FastAPI, AWS (EC2/S3/VPC), Terraform, Docker, PostgreSQL, Supabase, Linux.",
+    desc: "Go, Python, TypeScript, React, Next.js, FastAPI, AWS (EC2/S3/VPC), Terraform, Docker, PostgreSQL, Supabase, Linux.",
     width: 0.96,
     height: 0.38,
     x: 0.62,
-    y: 0.02,
+    y: 0.10,
     sectionId: "skills",
   });
 
   // Split Row: Education & Contact
   createPegStorageContainer({
     title: "06 EDUCATION",
+    suit: "♣",
     tag: "DEGREES & CERTS",
     sub: "MSc Software Eng & AWS Cert",
-    meta: "TUS Athlone MSc Software Engineering (2025 - 2026). Certified AWS Cloud Practitioner.",
+    desc: "TUS Athlone MSc Software Engineering (2025 - 2026). Certified AWS Cloud Practitioner.",
     width: 0.48,
     height: 0.38,
     x: 0.36,
-    y: -0.40,
+    y: -0.32,
     sectionId: "education",
   });
 
   createPegStorageContainer({
     title: "07 CONTACT",
+    suit: "♦",
     tag: "GET IN TOUCH",
     sub: "Open to Roles & Contracts",
-    meta: "Athlone, Ireland. Email: harshupadhyay.ireland@gmail.com · LinkedIn ↗ · Résumé ↗",
+    desc: "Harsh Upadhyay · Phone: +353 89 200 4810 · Email: contact@harsh-upadhyay.com · Athlone, Ireland",
     width: 0.44,
     height: 0.38,
     x: 0.86,
-    y: -0.40,
+    y: -0.32,
     sectionId: "contact",
   });
 
   scene.add(pegboardGroup);
 
-  // ── 6. 1st Person Camera Glide & Dynamic Zoom Animation ──────
+  // ── 6. Interactive Pop-Out Card Overlay & Hover Mechanics ────
+  const cardOverlay = document.getElementById("pegboard-card-overlay");
+  const pcardPipTop = document.getElementById("pcard-pip-top");
+  const pcardSuitTop = document.getElementById("pcard-suit-top");
+  const pcardPipBottom = document.getElementById("pcard-pip-bottom");
+  const pcardSuitBottom = document.getElementById("pcard-suit-bottom");
+  const pcardBadge = document.getElementById("pcard-badge");
+  const pcardEmblem = document.getElementById("pcard-emblem");
+  const pcardTitle = document.getElementById("pcard-title");
+  const pcardSub = document.getElementById("pcard-sub");
+  const pcardDesc = document.getElementById("pcard-desc");
+  const pcardTile = document.getElementById("playing-card-tile");
+  const pcardScrim = document.getElementById("pcard-scrim");
+  const pcardCloseBtn = document.getElementById("pcard-close-btn");
+
+  const raycaster = new THREE.Raycaster();
+  const mouseCoords = new THREE.Vector2(-100, -100);
+  let activeCard = null;
+  let isCursorOverTile = false;
+  let resetTimer = null;
+
+  function showPlayingCard(entry) {
+    if (!cardOverlay || !entry) return;
+    const titleParts = entry.title.split(" ");
+    const numPart = titleParts[0];
+    const namePart = titleParts.slice(1).join(" ");
+
+    if (pcardPipTop) pcardPipTop.textContent = numPart;
+    if (pcardSuitTop) pcardSuitTop.textContent = entry.suit;
+    if (pcardPipBottom) pcardPipBottom.textContent = numPart;
+    if (pcardSuitBottom) pcardSuitBottom.textContent = entry.suit;
+
+    if (pcardBadge) pcardBadge.textContent = `${numPart} · ${entry.tag}`;
+    if (pcardEmblem) pcardEmblem.textContent = entry.suit;
+    if (pcardTitle) pcardTitle.textContent = namePart;
+    if (pcardSub) pcardSub.textContent = entry.sub;
+    if (pcardDesc) pcardDesc.textContent = entry.desc;
+
+    if (pcardTile) {
+      pcardTile.href = `#${entry.sectionId}`;
+      pcardTile.setAttribute("aria-label", `Open ${entry.title}: ${entry.sub}`);
+    }
+
+    cardOverlay.classList.add("is-active");
+    cardOverlay.setAttribute("aria-hidden", "false");
+  }
+
+  function hidePlayingCard() {
+    if (cardOverlay) {
+      cardOverlay.classList.remove("is-active");
+      cardOverlay.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  function resetToPegboard() {
+    if (typeof resetTimer !== "undefined" && resetTimer) {
+      clearTimeout(resetTimer);
+      resetTimer = null;
+    }
+    if (typeof mouseCoords !== "undefined" && mouseCoords) {
+      mouseCoords.set(-100, -100);
+    }
+    isCursorOverTile = false;
+    if (typeof activeCard !== "undefined" && activeCard) {
+      activeCard.targetX = activeCard.originalX;
+      activeCard.targetY = activeCard.originalY;
+      activeCard.targetZ = activeCard.originalZ;
+      activeCard.targetScale = 0.95;
+      activeCard.isHovered = false;
+      activeCard = null;
+    }
+    hidePlayingCard();
+    if (typeof canvas !== "undefined" && canvas) {
+      canvas.style.cursor = "default";
+    }
+  }
+
+  function scheduleReset(delay = 140) {
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      if (!isCursorOverTile) {
+        resetToPegboard();
+      }
+    }, delay);
+  }
+
+  function updateCoordsFromEvent(e) {
+    const rect = canvas.getBoundingClientRect();
+    mouseCoords.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    mouseCoords.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  }
+
+  container.addEventListener("pointermove", (e) => {
+    if (targetState !== "pegboard") return;
+    updateCoordsFromEvent(e);
+    if (!isCursorOverTile && activeCard) {
+      raycaster.setFromCamera(mouseCoords, camera);
+      const intersects = raycaster.intersectObjects(interactiveObjects);
+      if (intersects.length === 0) {
+        scheduleReset(100);
+      }
+    }
+  });
+
+  canvas.addEventListener("pointermove", (e) => {
+    if (targetState !== "pegboard") return;
+    updateCoordsFromEvent(e);
+  });
+
+  canvas.addEventListener("pointerleave", () => {
+    mouseCoords.set(-100, -100);
+    if (!isCursorOverTile) scheduleReset(80);
+  });
+
+  container.addEventListener("pointerleave", () => {
+    isCursorOverTile = false;
+    mouseCoords.set(-100, -100);
+    resetToPegboard();
+  });
+
+  if (pcardCloseBtn) {
+    pcardCloseBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      resetToPegboard();
+    });
+  }
+
+  if (pcardTile) {
+    pcardTile.addEventListener("pointerenter", () => {
+      isCursorOverTile = true;
+      clearTimeout(resetTimer);
+    });
+
+    pcardTile.addEventListener("pointerleave", () => {
+      isCursorOverTile = false;
+      mouseCoords.set(-100, -100);
+      scheduleReset(100);
+    });
+
+    pcardTile.addEventListener("click", (e) => {
+      if (e.target && e.target.id === "pcard-close-btn") return;
+      if (activeCard && activeCard.sectionId) {
+        e.preventDefault();
+        const sectionId = activeCard.sectionId;
+        resetToPegboard();
+        const target = document.getElementById(sectionId);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    });
+  }
+
+  if (pcardScrim) {
+    pcardScrim.addEventListener("pointermove", (e) => {
+      updateCoordsFromEvent(e);
+      scheduleReset(80);
+    });
+    pcardScrim.addEventListener("click", () => {
+      resetToPegboard();
+    });
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && activeCard) {
+      resetToPegboard();
+    }
+  });
+
+  let introTimer = null;
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (introTimer) {
+        clearTimeout(introTimer);
+        introTimer = null;
+      }
+      if (activeCard) {
+        resetToPegboard();
+      }
+    },
+    { passive: true }
+  );
+
+  // ── 7. 1st Person Camera Glide & Dynamic View Transitions ────
   targetState = "overview";
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1165,6 +1271,7 @@
     } else {
       targetCamPos.copy(CAM_OVERVIEW_POS);
       targetLookAt.copy(CAM_OVERVIEW_TARGET);
+      resetToPegboard();
     }
 
     const btnPegboard = document.getElementById("btn-cam-pegboard");
@@ -1175,15 +1282,16 @@
     }
   }
 
-  // Initial sequence: Start in desk overview to see the full curved chair & dual monitors,
-  // then smoothly glides in 1st-person POV to pegboard
+  // Initial sequence: starts in desk overview to see the full workstation setup,
+  // then smoothly glides in 1st-person POV to zoom into the pegboard
+  setCameraView("overview");
   if (!prefersReducedMotion) {
-    setCameraView("overview");
-    setTimeout(() => {
-      setCameraView("pegboard");
-    }, 1500);
-  } else {
-    setCameraView("pegboard");
+    introTimer = setTimeout(() => {
+      if (targetState === "overview") {
+        setCameraView("pegboard");
+      }
+      introTimer = null;
+    }, 1200);
   }
 
   // HUD Button Hooks
@@ -1191,8 +1299,25 @@
   const btnDesk = document.getElementById("btn-cam-desk");
   const btnLamp = document.getElementById("btn-desk-lamp");
 
-  if (btnPegboard) btnPegboard.addEventListener("click", () => setCameraView("pegboard"));
-  if (btnDesk) btnDesk.addEventListener("click", () => setCameraView("overview"));
+  if (btnPegboard) {
+    btnPegboard.addEventListener("click", () => {
+      if (introTimer) {
+        clearTimeout(introTimer);
+        introTimer = null;
+      }
+      setCameraView("pegboard");
+    });
+  }
+
+  if (btnDesk) {
+    btnDesk.addEventListener("click", () => {
+      if (introTimer) {
+        clearTimeout(introTimer);
+        introTimer = null;
+      }
+      setCameraView("overview");
+    });
+  }
 
   // Toggle Lamp Light
   let lampIsOn = true;
@@ -1204,30 +1329,11 @@
   }
   if (btnLamp) btnLamp.addEventListener("click", toggleLamp);
 
-  // ── 7. Interactive Pop-Out Card Raycasting ───────────────────
-  const raycaster = new THREE.Raycaster();
-  const mouseCoords = new THREE.Vector2(-100, -100);
-  let activeCard = null;
-
-  canvas.addEventListener("pointermove", (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouseCoords.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    mouseCoords.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-  });
-
-  canvas.addEventListener("click", () => {
-    if (activeCard && activeCard.sectionId) {
-      const targetElem = document.getElementById(activeCard.sectionId);
-      if (targetElem) {
-        targetElem.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  });
-
   // Mobile Touch Support
   canvas.addEventListener(
     "touchstart",
     (e) => {
+      if (targetState !== "pegboard") return;
       if (e.touches && e.touches.length > 0) {
         const touch = e.touches[0];
         const rect = canvas.getBoundingClientRect();
@@ -1240,6 +1346,7 @@
           const touchedEntry = intersects[0].object.userData;
           if (activeCard === touchedEntry) {
             const targetElem = document.getElementById(activeCard.sectionId);
+            resetToPegboard();
             if (targetElem) targetElem.scrollIntoView({ behavior: "smooth" });
           } else {
             if (activeCard) {
@@ -1248,25 +1355,22 @@
               activeCard.targetZ = activeCard.originalZ;
               activeCard.targetScale = 0.95;
               activeCard.isHovered = false;
-              activeCard.renderCard(false);
-              activeCard.cardTexture.needsUpdate = true;
             }
             activeCard = touchedEntry;
-            activeCard.targetX = activeCard.originalX + activeCard.shiftX;
-            activeCard.targetY = activeCard.originalY + activeCard.liftY;
-            activeCard.targetZ = activeCard.originalZ + 0.22;
-            activeCard.targetScale = 1.05;
+            activeCard.targetY = activeCard.originalY + 0.12;
+            activeCard.targetZ = activeCard.originalZ + 0.14;
+            activeCard.targetScale = 1.02;
             activeCard.isHovered = true;
-            activeCard.renderCard(true);
-            activeCard.cardTexture.needsUpdate = true;
+            showPlayingCard(activeCard);
           }
+        } else {
+          resetToPegboard();
         }
       }
     },
     { passive: true }
   );
 
-  // Window Resize: recomputes responsive camera distance and FOV
   function handleResize() {
     updateCameraForViewport();
   }
@@ -1283,58 +1387,68 @@
     camera.position.copy(currentCamPos);
     camera.lookAt(currentTarget);
 
-    // During zoom into pegboard:
-    // - Desk smoothly drops below view (no clipping)
-    // - Pegboard smoothly scales up from compact (0.72) to full size (1.0)
+    // Camera viewpoint transition:
+    // Desk ALWAYS stays firmly grounded at y = 0 (never in a void!)
+    const targetDeskY = 0;
     const isZoomingToPegboard = targetState === "pegboard";
-    const targetDeskY = isZoomingToPegboard ? -1.95 : 0;
-    const targetPegScale = isZoomingToPegboard ? 1.0 : 0.72;
-    const targetPegY = isZoomingToPegboard ? 0.04 : 0.65;
+    const targetPegScale = isZoomingToPegboard ? 0.88 : 0.72;
+    const targetPegY = isZoomingToPegboard ? 1.34 : 0.76;
 
-    deskGroup.position.y += (targetDeskY - deskGroup.position.y) * 0.045;
+    deskGroup.position.y += (targetDeskY - deskGroup.position.y) * 0.055;
 
     const currentScale = pegboardGroup.scale.x;
-    const newScale = currentScale + (targetPegScale - currentScale) * 0.045;
+    const newScale = currentScale + (targetPegScale - currentScale) * 0.055;
     pegboardGroup.scale.set(newScale, newScale, newScale);
 
-    pegboardGroup.position.y += (targetPegY - pegboardGroup.position.y) * 0.045;
+    pegboardGroup.position.y += (targetPegY - pegboardGroup.position.y) * 0.055;
 
     // Animated Telemetry Waveform on Right Monitor
     dashWaveOffset += 2;
     renderDashScreen();
     dashTexture.needsUpdate = true;
 
-    // Raycast check: Pop-out Card on Hover
-    raycaster.setFromCamera(mouseCoords, camera);
-    const intersects = raycaster.intersectObjects(interactiveObjects);
-
-    let newlyHovered = null;
-    if (intersects.length > 0) {
-      newlyHovered = intersects[0].object.userData;
-    }
-
-    if (newlyHovered !== activeCard) {
-      if (activeCard) {
-        activeCard.targetX = activeCard.originalX;
-        activeCard.targetY = activeCard.originalY;
-        activeCard.targetZ = activeCard.originalZ;
-        activeCard.targetScale = 0.95;
-        activeCard.isHovered = false;
-        activeCard.renderCard(false);
-        activeCard.cardTexture.needsUpdate = true;
+    // Raycast check: Pop-out Card on Hover (strictly in Pegboard view only)
+    if (targetState === "pegboard") {
+      let newlyHovered = null;
+      if (mouseCoords.x >= -1 && mouseCoords.x <= 1 && mouseCoords.y >= -1 && mouseCoords.y <= 1) {
+        raycaster.setFromCamera(mouseCoords, camera);
+        const intersects = raycaster.intersectObjects(interactiveObjects);
+        if (intersects.length > 0) {
+          newlyHovered = intersects[0].object.userData;
+        }
       }
-      activeCard = newlyHovered;
-      if (activeCard) {
-        // Card pops up gently and forward, shifting slightly inward so it NEVER clips!
-        activeCard.targetX = activeCard.originalX + activeCard.shiftX;
-        activeCard.targetY = activeCard.originalY + activeCard.liftY;
-        activeCard.targetZ = activeCard.originalZ + 0.16;
-        activeCard.targetScale = 1.02;
-        activeCard.isHovered = true;
-        activeCard.renderCard(true);
-        activeCard.cardTexture.needsUpdate = true;
+
+      if (newlyHovered) {
+        if (!isCursorOverTile) {
+          clearTimeout(resetTimer);
+          if (newlyHovered !== activeCard) {
+            if (activeCard) {
+              activeCard.targetX = activeCard.originalX;
+              activeCard.targetY = activeCard.originalY;
+              activeCard.targetZ = activeCard.originalZ;
+              activeCard.targetScale = 0.95;
+              activeCard.isHovered = false;
+            }
+            activeCard = newlyHovered;
+            activeCard.targetY = activeCard.originalY + 0.12;
+            activeCard.targetZ = activeCard.originalZ + 0.14;
+            activeCard.targetScale = 1.02;
+            activeCard.isHovered = true;
+            showPlayingCard(activeCard);
+          }
+        }
+        canvas.style.cursor = "pointer";
+      } else {
+        if (activeCard && !isCursorOverTile) {
+          scheduleReset(120);
+        }
       }
-      canvas.style.cursor = activeCard ? "pointer" : "default";
+    } else {
+      // In Desk view, cards NEVER come up
+      if (activeCard) {
+        resetToPegboard();
+      }
+      canvas.style.cursor = "default";
     }
 
     // Smooth physics lerp for all storage cards
