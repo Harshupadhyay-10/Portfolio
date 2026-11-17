@@ -126,6 +126,30 @@
   }
 
   // Contact
+  const contactDetails = $("#contact-details");
+  if (contactDetails && P.contactLabels) {
+    const L = P.contactLabels;
+    const links = P.links || {};
+    const rows = [
+      [L.name, P.name],
+      [L.phone, links.phone, links.phone && `tel:${links.phone.replace(/\s+/g, "")}`],
+      [L.email, links.email, links.email && `mailto:${links.email}`],
+      [L.location, P.location],
+    ];
+    contactDetails.innerHTML = "";
+    rows.forEach(([label, value, href]) => {
+      if (!label || !value) return;
+      const item = el("div", "contact__detail-item");
+      item.append(el("span", "contact__detail-label mono", label));
+      item.append(
+        href
+          ? link(href, value, "contact__detail-value contact__detail-link mono")
+          : el("span", "contact__detail-value", value)
+      );
+      contactDetails.append(item);
+    });
+  }
+
   const contactLinks = $("#contact-links");
   if (contactLinks && P.links) {
     contactLinks.innerHTML = "";

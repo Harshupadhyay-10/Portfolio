@@ -18,6 +18,13 @@ window.PORTFOLIO = {
     resume: "", // TODO: add a public PDF at assets/resume.pdf
   },
 
+  contactLabels: {
+    name: "Name",
+    phone: "Phone",
+    email: "Email",
+    location: "Location",
+  },
+
   about: [
     "I'm a full-stack software engineer with an MSc in Software Engineering from the Technological University of the Shannon (TUS). I enjoy owning a system end to end: API design, authentication, database schema, the interface, and the cloud it's deployed to.",
     "Much of my work leans toward security: session binding and identity checks for distributed workers, row-level security in Postgres, and hands-on training in network attack detection. Right now I'm working with AWS infrastructure as code as a cloud engineering intern, having recently concluded a funded student fellowship researching the ethical use of generative AI in academic assessment at TUS.",
