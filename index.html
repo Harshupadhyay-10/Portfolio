@@ -23,16 +23,12 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <!-- Ambient Cursor Glow Spotlight -->
-    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
-
-    <!-- Top Utility Announcement -->
-    <div class="top-banner">
-      <div class="container top-banner__inner mono">
-        <span>Based in Athlone, Ireland · Open to full-stack and cloud engineering opportunities</span>
-        <a href="#contact" class="top-banner__link">Get in touch →</a>
-      </div>
+    <!-- Greeting opener: decorative, the real heading is the h1 below -->
+    <div class="hello" id="hello" aria-hidden="true">
+      <p class="hello__line hello__line--1" data-bind="greeting">Hi.</p>
+      <p class="hello__line hello__line--2" data-bind="greetingName">I'm Harsh.</p>
     </div>
+
 
     <!-- Navigation -->
     <header class="nav">
@@ -42,14 +38,13 @@
           <span class="nav__logo-name mono">harsh.upadhyay</span>
         </a>
         <nav class="nav__links" aria-label="Primary">
-          <a href="#workstation-section" class="nav__link nav__link--active" id="nav-workstation">Workspace</a>
           <a href="#about" class="nav__link">About</a>
           <a href="#projects" class="nav__link">Projects</a>
           <a href="#experience-section" class="nav__link">Experience</a>
-          <a href="#skills" class="nav__link">Skills</a>
+          <a href="#skills" class="nav__link">Tech Specs</a>
           <a href="#homelab" class="nav__link">Home Lab</a>
           <a href="#education" class="nav__link">Education</a>
-          <a href="#contact" class="nav__link">Contact</a>
+          <a href="#contact" class="nav__link nav__cta">Contact</a>
         </nav>
         <div class="nav__actions">
           <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light and dark color theme" title="Toggle theme">
@@ -60,79 +55,30 @@
     </header>
 
     <main id="top">
-      <!-- ── Interactive Workstation & Pegboard Experience ── -->
-      <section id="workstation-section" class="workstation-section" aria-label="Interactive Developer Workstation">
-        <!-- Floating Workstation Camera HUD -->
-        <div class="workstation-hud mono" aria-label="Workstation View Controls">
-          <div class="hud-group">
-            <button class="hud-btn" id="btn-cam-pegboard" type="button" title="Zoom in to Pegboard View">
-              <span class="hud-btn__icon">📌</span> Pegboard
-            </button>
-            <button class="hud-btn is-active" id="btn-cam-desk" type="button" title="Zoom out to Full Workstation Overview">
-              <span class="hud-btn__icon">🖥️</span> Desk
-            </button>
-            <button class="hud-btn" id="btn-desk-lamp" type="button" title="Toggle Desk Lamp Light">
-              <span class="hud-btn__icon">💡</span> Lamp
-            </button>
+      <!-- Hero: the "product" -->
+      <section class="hero" aria-labelledby="hero-name">
+        <div class="container hero__inner">
+          <p class="hero__eyebrow" data-bind="heroEyebrow">Software engineer</p>
+          <h1 class="hero__name" id="hero-name" data-bind="name">Harsh Upadhyay</h1>
+          <p class="hero__headline" data-bind="heroHeadline">Full-stack. Cloud. Secure by design.</p>
+          <p class="hero__tagline" data-bind="tagline"></p>
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--primary" data-bind="heroCta">Get in touch</a>
+            <a href="#projects" class="btn btn--link" data-bind="heroCta2">See my work ›</a>
           </div>
-          <div class="hud-group">
-            <a href="#about" class="hud-btn hud-btn--scroll" title="Scroll down to document view">
-              <span class="hud-btn__icon">📜</span> Dossier ↓
-            </a>
-          </div>
+          <p class="hero__availability" data-bind="heroAvailability"></p>
+          <figure class="hero__shot">
+            <img src="assets/harsh.jpg" alt="Portrait of Harsh Upadhyay" width="600" height="800" fetchpriority="high" />
+          </figure>
         </div>
+      </section>
 
-        <!-- 3D Perspective Scene Stage -->
-        <div class="workstation-stage" id="workstation-stage">
-          <!-- True 3D WebGL Canvas (Three.js 1st-Person Workstation & Pegboard) -->
-          <canvas id="workstation-canvas" class="workstation-canvas"></canvas>
-
-          <!-- Playing Card Pop-out Overlay with Background Blur -->
-          <div id="pegboard-card-overlay" class="pegboard-card-overlay" aria-hidden="true">
-            <div class="pegboard-card-scrim" id="pcard-scrim"></div>
-            <a id="playing-card-tile" href="#about" class="playing-card-tile" aria-label="Selected Pegboard Card">
-              <!-- Top-Left Pip -->
-              <div class="playing-card__pip playing-card__pip--top mono">
-                <span class="pip-num" id="pcard-pip-top">01</span>
-                <span class="pip-suit" id="pcard-suit-top">♠</span>
-              </div>
-
-              <!-- Top-Right Close Button -->
-              <button type="button" id="pcard-close-btn" class="playing-card__close-btn" aria-label="Close card and return to pegboard" title="Close card (Esc)">×</button>
-
-              <!-- Card Inner Content -->
-              <div class="playing-card__inner">
-                <div class="playing-card__badge mono" id="pcard-badge">01 PLAYING CARD TILE</div>
-                <div class="playing-card__emblem" id="pcard-emblem" aria-hidden="true">♠</div>
-                <h3 class="playing-card__title mono" id="pcard-title">ABOUT</h3>
-                <h4 class="playing-card__sub mono" id="pcard-sub">Full-Stack SWE</h4>
-                <div class="playing-card__divider"></div>
-                <p class="playing-card__desc" id="pcard-desc">MSc Software Engineering graduate focused on cloud infrastructure, distributed systems security, and high-reliability APIs.</p>
-                <span class="playing-card__cta mono">
-                  <span>CLICK TO OPEN SECTION</span>
-                  <span class="cta-arrow" aria-hidden="true">↓</span>
-                </span>
-              </div>
-
-              <!-- Bottom-Right Pip -->
-              <div class="playing-card__pip playing-card__pip--bottom mono">
-                <span class="pip-num" id="pcard-pip-bottom">01</span>
-                <span class="pip-suit" id="pcard-suit-bottom">♠</span>
-              </div>
-            </a>
-          </div>
-
-          <!-- Accessible Screen Reader Navigation for Pegboard Slots -->
-          <nav class="sr-only" aria-label="Workstation Pegboard Sections">
-            <a href="#about">01 About Section</a>
-            <a href="#projects">02 Projects Section</a>
-            <a href="#experience-section">03 Experience Section</a>
-            <a href="#skills">04 Skills Section</a>
-            <a href="#homelab">05 Home Lab Section</a>
-            <a href="#education">06 Education Section</a>
-            <a href="#contact">07 Contact Section</a>
-          </nav>
+      <!-- Highlights -->
+      <section class="section container highlights" aria-labelledby="highlights-title">
+        <div class="section__header">
+          <h2 class="section__title" id="highlights-title" data-bind="highlightsTitle">At a glance</h2>
         </div>
+        <ul id="highlights" class="highlights__grid"></ul>
       </section>
 
       <!-- ── Full Dossier & Section Details ── -->
@@ -140,37 +86,23 @@
       <!-- About Section -->
       <section id="about" class="section container">
         <div class="section__header">
-          <span class="section__index mono">01</span>
-          <h2 class="section__title">About and Background</h2>
+          <h2 class="section__title">About</h2>
         </div>
         <div class="about__layout">
           <div class="about__main">
             <div id="about-body" class="about"></div>
             <div class="about__principles">
-              <h3 class="about__principles-title mono">How I Engineer</h3>
-              <div class="principles-grid">
-                <div class="principle-card">
-                  <h4 class="principle-card__heading mono">Security-First</h4>
-                  <p class="principle-card__desc">Trained in network attacks and MITM prevention. I design systems with session binding, role-level Postgres security, and zero implicit worker trust.</p>
-                </div>
-                <div class="principle-card">
-                  <h4 class="principle-card__heading mono">Infrastructure As Code</h4>
-                  <p class="principle-card__desc">Hands-on with AWS (EC2, S3, VPC) using Terraform and CloudFormation to ensure infrastructure is automated, repeatable, and observable.</p>
-                </div>
-                <div class="principle-card">
-                  <h4 class="principle-card__heading mono">End-to-End Ownership</h4>
-                  <p class="principle-card__desc">Comfortable moving from user-facing React interfaces down through asynchronous FastAPI / Go microservices to database schemas and deployments.</p>
-                </div>
-              </div>
+              <h3 class="about__principles-title">How I work</h3>
+              <ul class="principles">
+                <li><strong>Security first.</strong> Trained in network attacks and MITM prevention. I design systems with session binding, role-level Postgres security, and zero implicit worker trust.</li>
+                <li><strong>Infrastructure as code.</strong> Hands-on with AWS (EC2, S3, VPC) using Terraform and CloudFormation, so infrastructure is automated, repeatable, and observable.</li>
+                <li><strong>End-to-end ownership.</strong> Comfortable moving from React interfaces down through FastAPI and Go services to database schemas and deployments.</li>
+              </ul>
             </div>
           </div>
 
           <!-- Human Profile Card -->
           <div class="about__profile-card">
-            <div class="profile-card__media">
-              <img src="assets/harsh.jpg" alt="Harsh Upadhyay" class="profile-card__avatar" />
-              <div class="profile-card__badge mono">Based in Athlone, IE</div>
-            </div>
             <div class="profile-card__info">
               <h3 class="profile-card__name">Harsh Upadhyay</h3>
               <p class="profile-card__tagline mono">Full-Stack and Cloud Engineer</p>
@@ -205,50 +137,44 @@
       <!-- Projects Section -->
       <section id="projects" class="section container">
         <div class="section__header">
-          <span class="section__index mono">02</span>
-          <h2 class="section__title">Featured Projects</h2>
+          <h2 class="section__title">Things I've built</h2>
         </div>
-        <p class="section__subtitle">
-          Selected distributed systems, web applications, and security architectures I have designed and built.
-        </p>
+        <p class="section__subtitle">Client work, my MSc project, and the side projects I keep coming back to.</p>
         <div id="project-grid" class="grid"></div>
+        <h3 class="projects__subhead" data-bind="contributionsTitle">Projects I've contributed to</h3>
+        <div id="contribution-grid" class="grid"></div>
       </section>
 
       <!-- Experience Section -->
       <section id="experience-section" class="section container">
         <div class="section__header">
-          <span class="section__index mono">03</span>
-          <h2 class="section__title">Work and Research Experience</h2>
+          <h2 class="section__title">Work</h2>
         </div>
-        <p class="section__subtitle">Professional cloud engineering, academic research fellowships, and cyber-security training.</p>
         <ol id="experience-list" class="timeline"></ol>
       </section>
 
       <!-- Skills Section -->
       <section id="skills" class="section container">
         <div class="section__header">
-          <span class="section__index mono">04</span>
-          <h2 class="section__title">Technical Skills and Stack</h2>
+          <h2 class="section__title">Tech specs</h2>
         </div>
-        <p class="section__subtitle">Core technologies, frameworks, cloud services, and developer tooling in my active stack.</p>
         <div id="skills-grid" class="skills"></div>
       </section>
 
       <!-- Home Lab & Infrastructure Section -->
       <section id="homelab" class="section container homelab">
         <div class="section__header">
-          <span class="section__index mono">05</span>
-          <h2 class="section__title">Home Lab and Self-Hosted Infra</h2>
+          <h2 class="section__title">Home lab</h2>
         </div>
         <p class="section__subtitle">
-          Beyond AWS cloud engineering, I operate a dedicated local home server for self-hosted services, network observability, smart home automation, and continuous infrastructure testing.
+          A small Ubuntu server at home. It runs this site, my smart-home setup, and whatever I'm testing that week.
         </p>
 
         <!-- Services Grid -->
         <div class="homelab__grid">
           <div class="homelab__card">
             <div class="homelab__card-head">
-              <span class="homelab__service-name mono">Pi-hole</span>
+              <span class="homelab__service-name">Pi-hole</span>
               <span class="badge">DNS / Privacy</span>
             </div>
             <p class="homelab__card-desc">Network-wide DNS sinkhole, ad and tracker blocking, local domain resolution, and upstream DNS over HTTPS.</p>
@@ -257,7 +183,7 @@
 
           <div class="homelab__card">
             <div class="homelab__card-head">
-              <span class="homelab__service-name mono">Uptime Kuma</span>
+              <span class="homelab__service-name">Uptime Kuma</span>
               <span class="badge">Monitoring</span>
             </div>
             <p class="homelab__card-desc">Self-hosted uptime and latency monitoring with live status checks, HTTP ping sweeps, and alert notifications.</p>
@@ -266,7 +192,7 @@
 
           <div class="homelab__card">
             <div class="homelab__card-head">
-              <span class="homelab__service-name mono">Home Assistant</span>
+              <span class="homelab__service-name">Home Assistant</span>
               <span class="badge">Automation</span>
             </div>
             <p class="homelab__card-desc">Local-first home automation hub orchestrating smart hardware, environmental sensors, and secure LAN automations.</p>
@@ -275,7 +201,7 @@
 
           <div class="homelab__card">
             <div class="homelab__card-head">
-              <span class="homelab__service-name mono">Matter Hub</span>
+              <span class="homelab__service-name">Matter Hub</span>
               <span class="badge">IoT Protocol</span>
             </div>
             <p class="homelab__card-desc">Home Assistant Matter bridge enabling cross-vendor smart device interoperability over IPv6 Thread/Wi-Fi.</p>
@@ -284,7 +210,7 @@
 
           <div class="homelab__card">
             <div class="homelab__card-head">
-              <span class="homelab__service-name mono">Immich</span>
+              <span class="homelab__service-name">Immich</span>
               <span class="badge">Photo Backup</span>
             </div>
             <p class="homelab__card-desc">High-performance self-hosted backup solution for photos and videos with automatic phone sync and fast search.</p>
@@ -293,7 +219,7 @@
 
           <div class="homelab__card homelab__card--planned">
             <div class="homelab__card-head">
-              <span class="homelab__service-name mono">Jellyfin</span>
+              <span class="homelab__service-name">Jellyfin</span>
               <span class="badge badge--planned">Planned</span>
             </div>
             <p class="homelab__card-desc">Privacy-respecting media streaming platform planned for self-hosted movies and music streaming across the home network.</p>
@@ -302,7 +228,7 @@
 
           <div class="homelab__card">
             <div class="homelab__card-head">
-              <span class="homelab__service-name mono">Glances</span>
+              <span class="homelab__service-name">Glances</span>
               <span class="badge">Telemetry</span>
             </div>
             <p class="homelab__card-desc">Real-time system telemetry and resource monitoring: tracking CPU load, memory footprints, disk I/O, and container stats.</p>
@@ -311,7 +237,7 @@
 
           <div class="homelab__card">
             <div class="homelab__card-head">
-              <span class="homelab__service-name mono">Docker &amp; Compose</span>
+              <span class="homelab__service-name">Docker &amp; Compose</span>
               <span class="badge">Runtime</span>
             </div>
             <p class="homelab__card-desc">Declarative container engine managing all local services with health checks, custom bridge networks, and volume persistence.</p>
@@ -412,16 +338,15 @@
       <!-- Education Section -->
       <section id="education" class="section container">
         <div class="section__header">
-          <span class="section__index mono">06</span>
-          <h2 class="section__title">Education and Certifications</h2>
+          <h2 class="section__title">Education</h2>
         </div>
         <div class="edu">
           <div class="edu__col">
-            <h3 class="edu__heading mono">// Academic Degrees</h3>
+            <h3 class="edu__heading">Degrees</h3>
             <ol id="education-list" class="timeline"></ol>
           </div>
           <div class="edu__col">
-            <h3 class="edu__heading mono">// Professional Certifications</h3>
+            <h3 class="edu__heading">Certifications</h3>
             <ul id="cert-list" class="certs"></ul>
           </div>
         </div>
@@ -431,8 +356,7 @@
       <section id="contact" class="section container contact">
         <div class="contact__box">
           <div class="section__header">
-            <span class="section__index mono">07</span>
-            <h2 class="section__title">Get In Touch</h2>
+            <h2 class="section__title">Get in touch</h2>
           </div>
           <p class="contact__text">
             I am actively looking for software engineering roles and distributed systems challenges.
@@ -452,8 +376,6 @@
       <div class="container footer__inner mono">
         <div class="footer__copy">
           <span>© <span id="year"></span> <span data-bind="name">Harsh Upadhyay</span></span>
-          <span class="footer__sep">·</span>
-          <span>Crafted in Athlone, Ireland</span>
         </div>
         <p class="footer__collab mono" data-bind="footerCollab"></p>
         <div class="footer__links">
@@ -462,8 +384,6 @@
       </div>
     </footer>
 
-    <script src="assets/three.min.js"></script>
-    <script src="workstation3d.js"></script>
     <script src="content.js"></script>
     <script src="script.js"></script>
   </body>

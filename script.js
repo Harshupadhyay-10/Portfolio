@@ -25,6 +25,17 @@
     n.textContent = key === "initials" ? initials : P[key] || "";
   });
 
+  // Greeting opener: CSS plays and hides it; click or any key skips it
+  const hello = $("#hello");
+  if (hello) {
+    const skip = () => hello.classList.add("is-done");
+    hello.addEventListener("click", skip);
+    document.addEventListener("keydown", skip, { once: true });
+    hello.addEventListener("animationend", (e) => {
+      if (e.target === hello) hello.remove();
+    });
+  }
+
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -38,11 +49,11 @@
     P.about.forEach((p) => aboutBody.append(el("p", null, p)));
   }
 
-  // Projects
-  const projectGrid = $("#project-grid");
-  if (projectGrid && P.projects) {
-    projectGrid.innerHTML = "";
-    P.projects.forEach((proj) => {
+  // Projects (own work) and contributions (other people's projects)
+  const renderProjects = (grid, list) => {
+    if (!grid || !list) return;
+    grid.innerHTML = "";
+    list.forEach((proj) => {
       const card = el("article", "card");
       const head = el("div", "card__head");
       head.append(el("h3", "card__title", proj.title));
@@ -64,9 +75,11 @@
       if (proj.live) links.append(link(proj.live, "Live ↗"));
       if (links.children.length) card.append(links);
 
-      projectGrid.append(card);
+      grid.append(card);
     });
-  }
+  };
+  renderProjects($("#project-grid"), P.projects);
+  renderProjects($("#contribution-grid"), P.contributions);
 
   // Experience (section stays hidden until there's data)
   const expSection = $("#experience-section");
@@ -131,7 +144,6 @@
     const L = P.contactLabels;
     const links = P.links || {};
     const rows = [
-      [L.name, P.name],
       [L.phone, links.phone, links.phone && `tel:${links.phone.replace(/\s+/g, "")}`],
       [L.email, links.email, links.email && `mailto:${links.email}`],
       [L.location, P.location],
@@ -153,8 +165,7 @@
   const contactLinks = $("#contact-links");
   if (contactLinks && P.links) {
     contactLinks.innerHTML = "";
-    if (P.links.email) contactLinks.append(link(`mailto:${P.links.email}`, "Send Email →", "btn btn--primary"));
-    if (P.links.phone) contactLinks.append(link(`tel:${P.links.phone.replace(/\s+/g, '')}`, "Call Phone", "btn"));
+    if (P.links.email) contactLinks.append(link(`mailto:${P.links.email}`, "Email me", "btn btn--primary"));
     if (P.links.github) contactLinks.append(link(P.links.github, "GitHub ↗", "btn"));
     if (P.links.linkedin) contactLinks.append(link(P.links.linkedin, "LinkedIn ↗", "btn"));
     if (P.links.resume) contactLinks.append(link(P.links.resume, "Résumé ↗", "btn"));
@@ -177,107 +188,21 @@
     });
   }
 
+  // Highlights ("At a glance")
+  const highlights = $("#highlights");
+  if (highlights && P.highlights) {
+    highlights.innerHTML = "";
+    P.highlights.forEach((h) => {
+      const li = el("li", "highlight");
+      li.append(el("span", "highlight__value", h.value), el("span", "highlight__label", h.label));
+      highlights.append(li);
+    });
+  }
+
   // Fade sections in on scroll
   const io = new IntersectionObserver(
     (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("is-visible")),
     { threshold: 0.1 }
   );
   document.querySelectorAll(".section").forEach((s) => io.observe(s));
-
-  // Cursor glow spotlight tracking
-  const glow = document.getElementById("cursor-glow");
-  if (glow && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    let mouseX = -1000, mouseY = -1000;
-    let glowX = -1000, glowY = -1000;
-    let isVisible = false;
-
-    window.addEventListener("pointermove", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      if (!isVisible) {
-        isVisible = true;
-        glow.style.opacity = "1";
-      }
-    }, { passive: true });
-
-    document.addEventListener("mouseleave", () => {
-      isVisible = false;
-      glow.style.opacity = "0";
-    });
-
-    const updateGlow = () => {
-      if (isVisible) {
-        glowX += (mouseX - glowX) * 0.14;
-        glowY += (mouseY - glowY) * 0.14;
-        glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`;
-      }
-      requestAnimationFrame(updateGlow);
-    };
-    requestAnimationFrame(updateGlow);
-  }
-
-  // Workstation camera and pegboard controls
-  const stage = document.getElementById("workstation-stage");
-  const btnPegboard = document.getElementById("btn-cam-pegboard");
-  const btnDesk = document.getElementById("btn-cam-desk");
-  const btnLamp = document.getElementById("btn-desk-lamp");
-  const lampElement = document.getElementById("desk-lamp");
-
-  if (stage) {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // Start in overview, then smoothly glide into pegboard view
-    stage.classList.add("state--overview");
-
-    const setCamera = (targetState) => {
-      stage.classList.remove("state--overview", "state--pegboard");
-      stage.classList.add(`state--${targetState}`);
-
-      if (btnPegboard && btnDesk) {
-        btnPegboard.classList.toggle("is-active", targetState === "pegboard");
-        btnDesk.classList.toggle("is-active", targetState === "desk" || targetState === "overview");
-      }
-    };
-
-    if (!prefersReducedMotion) {
-      setTimeout(() => {
-        setCamera("pegboard");
-      }, 1200);
-    } else {
-      setCamera("pegboard");
-    }
-
-    if (btnPegboard) {
-      btnPegboard.addEventListener("click", () => setCamera("pegboard"));
-    }
-    if (btnDesk) {
-      btnDesk.addEventListener("click", () => setCamera("overview"));
-    }
-
-    // Toggle lamp
-    const toggleLamp = () => {
-      stage.classList.toggle("lamp-is-off");
-      if (btnLamp) {
-        btnLamp.classList.toggle("is-active", !stage.classList.contains("lamp-is-off"));
-      }
-    };
-
-    if (btnLamp) btnLamp.addEventListener("click", toggleLamp);
-    if (lampElement) lampElement.addEventListener("click", toggleLamp);
-
-    // Clicking peg-cards scrolls smoothly to sections
-    document.querySelectorAll(".peg-card").forEach((card) => {
-      card.addEventListener("click", (e) => {
-        // If clicking a direct link inside the card, let link handle it
-        if (e.target.tagName.toLowerCase() === "a") return;
-        const link = card.querySelector(".peg-card__action");
-        if (link && link.hash) {
-          const targetElem = document.querySelector(link.hash);
-          if (targetElem) {
-            targetElem.scrollIntoView({ behavior: "smooth" });
-          }
-        }
-      });
-    });
-  }
 })();

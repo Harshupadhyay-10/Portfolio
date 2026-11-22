@@ -18,6 +18,22 @@ window.PORTFOLIO = {
     resume: "", // TODO: add a public PDF at assets/resume.pdf
   },
 
+  greeting: "Hi.",
+  greetingName: "I'm Harsh.",
+  heroEyebrow: "Software engineer",
+  heroHeadline: "Full-stack. Cloud. Secure by design.",
+  heroAvailability: "Available now in Athlone, Ireland. Open to full-stack and cloud engineering roles.",
+  heroCta: "Get in touch",
+  heroCta2: "See my work ›",
+
+  highlightsTitle: "At a glance",
+  highlights: [
+    { value: "MSc", label: "Software Engineering, TUS Athlone" },
+    { value: "5", label: "projects designed and built" },
+    { value: "AWS", label: "Certified Cloud Practitioner" },
+    { value: "8", label: "containers running in my home lab" },
+  ],
+
   contactLabels: {
     name: "Name",
     phone: "Phone",
@@ -48,23 +64,9 @@ window.PORTFOLIO = {
         "No measurable slowdown to legitimate task execution",
       ],
       tags: ["Python", "Netflix Conductor", "JWT", "aiohttp", "SSE", "React", "Docker"],
-      repo: "",
+      repo: "https://github.com/Harshupadhyay-10/immersive-media-orchestration",
       live: "",
       status: "MSc project",
-    },
-    {
-      title: "Evercatch",
-      summary:
-        "Universal webhook relay platform for developers: captures, manages, verifies, and relays webhooks reliably without dropping events.",
-      highlights: [
-        "Universal ingestion with signature verification and unified event schema normalization",
-        "Durable delivery pipeline with exponential backoff retries and zero dropped events",
-        "Async Python 3.12 and FastAPI backend with Alembic migrations, background workers, and PostgreSQL",
-      ],
-      tags: ["FastAPI", "Python", "Webhooks", "PostgreSQL", "Docker", "Distributed Systems"],
-      repo: "",
-      live: "https://evercatch.dev",
-      status: "Active project",
     },
     {
       title: "SwipeHire",
@@ -121,6 +123,40 @@ window.PORTFOLIO = {
       repo: "https://github.com/Harshupadhyay-10/DevDeck",
       live: "",
       status: "In progress",
+    },
+  ],
+
+  // Projects owned by other people or teams that Harsh contributes to.
+  // TODO (owner): add one line on what you personally worked on in each.
+  contributionsTitle: "Projects I've contributed to",
+  contributions: [
+    {
+      title: "Evercatch",
+      summary:
+        "A universal webhook relay platform for developers, built by the Evercatch team. It captures, verifies and relays webhooks reliably without dropping events.",
+      highlights: [
+        "Universal ingestion with signature verification and a unified event schema",
+        "Durable delivery pipeline with exponential backoff retries",
+        "Async Python 3.12 and FastAPI backend with Alembic migrations, background workers and PostgreSQL",
+      ],
+      tags: ["FastAPI", "Python", "Webhooks", "PostgreSQL", "Docker"],
+      repo: "",
+      live: "https://evercatch.dev",
+      status: "Contributor",
+    },
+    {
+      title: "Cosmic Pods",
+      summary:
+        "An interactive 3D simulator for designing space habitats, built as a team for the NASA Space Apps Challenge 2025. Arrange modules and score each layout.",
+      highlights: [
+        "Drag-and-drop habitat modules in a 3D orbital scene",
+        "Real-time scoring for efficiency, comfort, safety and balance",
+        "Snapshot images and PDF score reports",
+      ],
+      tags: ["React", "Three.js", "React Three Fiber", "JavaScript"],
+      repo: "https://github.com/gopalkrishnarathod20/COSMIC-PODS",
+      live: "",
+      status: "Team project",
     },
   ],
 
