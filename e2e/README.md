@@ -42,8 +42,8 @@ Each bug has a test tagged `@known-bug` that uses `test.fail()`. The test passes
 
 | ID     | Severity | Bug                                                                                                                        | File to fix (owner) |
 | ------ | -------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| BUG-01 | Medium   | `og:image` is the relative path `assets/harsh.jpg`. LinkedIn, Slack and X need an absolute URL, so shared links show no photo. | `index.html` (UI)   |
-| BUG-02 | Low      | `script.js` expects `#experience-section` to start hidden, but it has no `hidden` attribute. With no experience data, an empty "Work" section and its nav link still show. | `index.html` (UI)   |
-| BUG-03 | Medium   | Light mode: the status text (`.meta-value--status`) fails WCAG 1.4.3 colour contrast.                                       | `styles.css` (UI)   |
-| BUG-04 | Medium   | The logo link's `aria-label` ("Harsh Upadhyay Portfolio") does not contain its visible text "HU". This breaks WCAG 2.5.3, so voice-control users can't say what they see. | `index.html` (UI)   |
-| BUG-05 | Low      | On phones, the phone and email links in the contact card are 23px tall, 1px under the WCAG 2.5.8 minimum target size.      | `styles.css` (UI)   |
+| [BUG-01](https://github.com/Harshupadhyay-10/Portfolio/issues/2) | Medium   | `og:image` is the relative path `assets/harsh.jpg`. LinkedIn, Slack and X need an absolute URL, so shared links show no photo. | `index.html` (UI)   |
+| [BUG-02](https://github.com/Harshupadhyay-10/Portfolio/issues/3) | Low      | `script.js` expects `#experience-section` to start hidden, but it has no `hidden` attribute. With no experience data, an empty "Work" section and its nav link still show. | `index.html` (UI)   |
+| [BUG-03](https://github.com/Harshupadhyay-10/Portfolio/issues/4) | Medium   | Light mode: the status text (`.meta-value--status`) fails WCAG 1.4.3 colour contrast.                                       | `styles.css` (UI)   |
+| [BUG-04](https://github.com/Harshupadhyay-10/Portfolio/issues/5) | Medium   | The logo link's `aria-label` ("Harsh Upadhyay Portfolio") does not contain its visible text "HU". This breaks WCAG 2.5.3, so voice-control users can't say what they see. | `index.html` (UI)   |
+| [BUG-05](https://github.com/Harshupadhyay-10/Portfolio/issues/6) | Low      | On phones, the phone and email links in the contact card are 23px tall, 1px under the WCAG 2.5.8 minimum target size.      | `styles.css` (UI)   |
