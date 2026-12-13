@@ -1,0 +1,61 @@
+name: Site tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * 1" # Mondays: also check that external project links are still alive
+
+concurrency:
+  group: e2e-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  playwright:
+    name: Playwright (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit, mobile-chrome, mobile-safari]
+    defaults:
+      run:
+        working-directory: e2e
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+
+      - run: npm ci
+
+      - name: Install browser
+        run: |
+          case "${{ matrix.project }}" in
+            mobile-chrome) b=chromium ;;
+            mobile-safari) b=webkit ;;
+            *) b=${{ matrix.project }} ;;
+          esac
+          npx playwright install --with-deps "$b"
+
+      - name: Type-check tests
+        run: npx tsc -p .
+
+      - name: Run Playwright tests
+        run: npx playwright test --project=${{ matrix.project }}
+        env:
+          EXTERNAL: ${{ github.event_name == 'schedule' && '1' || '' }}
+
+      - name: Upload HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.project }}
+          path: e2e/playwright-report/
+          retention-days: 14
