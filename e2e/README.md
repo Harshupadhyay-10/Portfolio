@@ -13,7 +13,6 @@ npx playwright install
 npm test                  # all browsers
 npm run test:chromium     # one browser, fastest
 npm run test:links        # live check of GitHub / demo links (network)
-npm run test:known-bugs   # only the tests that document open bugs
 npm run report
 ```
 
@@ -38,9 +37,9 @@ npm run report
 
 ## Bugs found
 
-Each bug has a test tagged `@known-bug` that uses `test.fail()`. The test passes while the bug exists. Once someone fixes the bug, the test starts failing, which is the reminder to remove the `test.fail()` line so the test becomes a normal regression guard.
+All 5 bugs below are **fixed**, and each issue was closed by the fix PR. Their tests now run as ordinary regression tests. Fixing BUG-03 also turned up a fourth low-contrast element (`.footer__collab`, dimmed by `opacity: 0.85`), which is fixed too.
 
-| ID     | Severity | Bug                                                                                                                        | File to fix (owner) |
+| ID     | Severity | Bug                                                                                                                        | Fixed in |
 | ------ | -------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------- |
 | [BUG-01](https://github.com/Harshupadhyay-10/Portfolio/issues/2) | Medium   | `og:image` is the relative path `assets/harsh.jpg`. LinkedIn, Slack and X need an absolute URL, so shared links show no photo. | `index.html` (UI)   |
 | [BUG-02](https://github.com/Harshupadhyay-10/Portfolio/issues/3) | Low      | `script.js` expects `#experience-section` to start hidden, but it has no `hidden` attribute. With no experience data, an empty "Work" section and its nav link still show. | `index.html` (UI)   |

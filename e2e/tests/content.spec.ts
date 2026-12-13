@@ -68,20 +68,21 @@ test("shows the current year in the footer", async ({ page }) => {
 });
 
 test.describe("with different content", () => {
-  test("hides the Work section when there is no experience @known-bug", async ({ page }) => {
-    test.fail(true, "BUG-02: script.js expects #experience-section to start hidden, but index.html has no `hidden` attribute, so an empty 'Work' section shows");
+  test("hides the Work section and its nav link when there is no experience", async ({ page }) => {
     await serveContent(page, (p) => (p.experience = []));
     await page.goto("/");
     await expect(page.locator("#experience-section")).toBeHidden();
+    await expect(page.locator('nav a[href="#experience-section"]')).toBeHidden();
   });
 
-  test("hides Education when there is no education or certification", async ({ page }) => {
+  test("hides Education and its nav link when there is no education or certification", async ({ page }) => {
     await serveContent(page, (p) => {
       p.education = [];
       p.certifications = [];
     });
     await page.goto("/");
     await expect(page.locator("#education")).toBeHidden();
+    await expect(page.locator('nav a[href="#education"]')).toBeHidden();
   });
 
   test("a project without links renders without a links row", async ({ page }) => {

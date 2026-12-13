@@ -29,7 +29,7 @@
   --accent-gradient: var(--accent);
 
   /* Status */
-  --success: #059669;
+  --success: #047857; /* 5.5:1 on white; #059669 was 3.8:1 (WCAG 1.4.3) */
   --success-soft: rgba(16, 185, 129, 0.12);
   --success-border: rgba(16, 185, 129, 0.25);
 
@@ -1157,6 +1157,9 @@ code,
 }
 
 .contact__detail-link {
+  display: inline-block;
+  min-height: 24px; /* WCAG 2.5.8 minimum target size */
+  line-height: 24px;
   color: var(--accent);
   text-decoration: none;
   transition: color var(--transition-fast);
@@ -1202,7 +1205,6 @@ code,
   text-align: center;
   margin: 10px 0 0;
   line-height: 1.5;
-  opacity: 0.85;
 }
 
 .footer__sep {

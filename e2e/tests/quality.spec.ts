@@ -61,20 +61,20 @@ test.describe("SEO and sharing", () => {
     }
   });
 
-  test("og:image is an absolute URL, so link previews can show it @known-bug", async ({ page }) => {
-    test.fail(true, "BUG-01: og:image is the relative path 'assets/harsh.jpg'; LinkedIn, Slack and X need an absolute URL, so shared links show no photo");
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\//);
+  test("og:image and twitter:image are absolute URLs to a real image, so link previews can show it", async ({ page, request }) => {
+    for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+      const url = await page.locator(selector).getAttribute("content");
+      expect(url, selector).toMatch(/^https:\/\//);
+      // The file must exist in this repo under the same path the absolute URL points to.
+      const path = new URL(url!).pathname.replace(/^\/Portfolio\//, "/");
+      expect((await request.get(path)).status(), `${path} should exist`).toBe(200);
+    }
   });
 });
 
 test.describe("accessibility (axe, WCAG 2.1 AA)", () => {
-  const knownBugs = {
-    light: "BUG-03 + BUG-04: low-contrast status text (.meta-value--status) in light mode, and the logo link's aria-label does not contain its visible text 'HU' (WCAG 2.5.3)",
-    dark: "BUG-04: the logo link's aria-label does not contain its visible text 'HU' (WCAG 2.5.3)",
-  };
   for (const scheme of ["light", "dark"] as const) {
-    test(`no serious or critical violations in ${scheme} mode @known-bug`, async ({ page }, testInfo) => {
-      test.fail(true, knownBugs[scheme]);
+    test(`no serious or critical violations in ${scheme} mode`, async ({ page }, testInfo) => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto("/", { waitUntil: "networkidle" });
 
@@ -117,9 +117,8 @@ test.describe("responsive layout", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   });
 
-  test("tap targets in the contact section are at least 24px (WCAG 2.5.8) @known-bug", async ({ page, isMobile }) => {
+  test("tap targets in the contact section are at least 24px (WCAG 2.5.8)", async ({ page, isMobile }) => {
     test.skip(!isMobile, "mobile projects only");
-    test.fail(true, "BUG-05: the phone and email links in the contact card are 23px tall, 1px under the WCAG 2.5.8 minimum");
     await page.goto("/");
     const small = await page.locator("#contact a, #contact button").evaluateAll((els) =>
       els
