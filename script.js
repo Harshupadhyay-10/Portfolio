@@ -81,9 +81,18 @@
   renderProjects($("#project-grid"), P.projects);
   renderProjects($("#contribution-grid"), P.contributions);
 
-  // Experience (section stays hidden until there's data)
+  // Hide a section and its nav link when it has no data, so the page
+  // never shows an empty heading or a link to nothing.
+  const hideSection = (section) => {
+    if (!section) return;
+    section.hidden = true;
+    document.querySelectorAll(`a[href="#${section.id}"]`).forEach((a) => (a.hidden = true));
+  };
+
+  // Experience
   const expSection = $("#experience-section");
   const expList = $("#experience-list");
+  if (!P.experience?.length) hideSection(expSection);
   if (P.experience?.length && expSection && expList) {
     expSection.hidden = false;
     expList.innerHTML = "";
@@ -134,9 +143,7 @@
     certList.innerHTML = "";
     P.certifications.forEach((cert) => certList.append(el("li", null, cert)));
   }
-  if (!P.education?.length && !P.certifications?.length && eduSection) {
-    eduSection.hidden = true;
-  }
+  if (!P.education?.length && !P.certifications?.length) hideSection(eduSection);
 
   // Contact
   const contactDetails = $("#contact-details");

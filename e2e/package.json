@@ -6,7 +6,6 @@
     "test": "playwright test",
     "test:chromium": "playwright test --project=chromium",
     "test:links": "EXTERNAL=1 playwright test external-links",
-    "test:known-bugs": "playwright test --grep @known-bug",
     "report": "playwright show-report"
   },
   "devDependencies": {
